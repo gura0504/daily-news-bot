@@ -202,8 +202,9 @@ class GeminiSummarizer(BaseSummarizer):
         parsed: _CornerDigestSchema | None = None
         used_model = ""
 
+        retry_delays = (4.0, 10.0)
         for model_name in self.models:
-            for attempt in range(2):
+            for attempt in range(len(retry_delays) + 1):
                 try:
                     logger.info(
                         "Summarizing corner [%s] (%d candidates) with model %s (attempt %d)",
@@ -219,7 +220,7 @@ class GeminiSummarizer(BaseSummarizer):
                     last_error = exc
                     err_str = str(exc).lower()
                     is_transient = any(
-                        token in err_str for token in ("429", "rate", "quota", "503", "unavailable", "timeout")
+                        token in err_str for token in ("429", "rate", "quota", "503", "unavailable", "timeout", "overloaded")
                     )
                     logger.warning(
                         "Gemini call failed on %s (attempt %d): %s",
@@ -227,8 +228,8 @@ class GeminiSummarizer(BaseSummarizer):
                         attempt + 1,
                         exc,
                     )
-                    if is_transient and attempt == 0:
-                        time.sleep(3.0)
+                    if is_transient and attempt < len(retry_delays):
+                        time.sleep(retry_delays[attempt])
                         continue
                     break
             if parsed is not None:
