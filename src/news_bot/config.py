@@ -36,6 +36,7 @@ class CornerConfig:
     max_items: int = 5
     lookback_hours: int = 36
     focus_instructions: str = ""
+    language: str | None = None
     discord_webhook_env: str | None = None
     sources: list[SourceConfig] = field(default_factory=list)
 
@@ -174,6 +175,7 @@ def load_config(path: str | Path) -> BotConfig:
                 max_items=int(c.get("max_items", 5)),
                 lookback_hours=int(c.get("lookback_hours", 36)),
                 focus_instructions=str(c.get("focus_instructions", "")).strip(),
+                language=(str(c["language"]).strip() if c.get("language") else None),
                 discord_webhook_env=c.get("discord_webhook_env"),
                 sources=sources,
             )

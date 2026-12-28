@@ -61,6 +61,7 @@ class CornerSummary:
     model_used: str = ""
     fetched_count: int = 0
     discord_webhook_env: str | None = None
+    language: str = "English"
 
 
 @dataclass

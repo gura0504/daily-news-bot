@@ -45,8 +45,18 @@ def _embed_char_count(embed: dict[str, Any]) -> int:
     return total
 
 
+def _is_chinese(language: str) -> bool:
+    lowered = (language or "").lower()
+    return any(token in lowered for token in ("chinese", "zh", "中文", "繁體", "简体", "粵語"))
+
+
 def build_corner_embed(corner: CornerSummary, date_label: str) -> dict[str, Any]:
     """Convert a CornerSummary into a Discord embed object within API limits."""
+    zh = _is_chinese(corner.language)
+    tldr_label = "重點摘要" if zh else "TL;DR"
+    why_label = "為何重要" if zh else "Why it matters"
+    empty_msg = "_今日暫無符合條件的新聞。_" if zh else "_No qualifying new stories today._"
+
     fields: list[dict[str, Any]] = []
     for idx, story in enumerate(corner.stories[:25], start=1):
         tag_prefix = f"[{' · '.join(story.tags)}] " if story.tags else ""
@@ -54,19 +64,28 @@ def build_corner_embed(corner: CornerSummary, date_label: str) -> dict[str, Any]
 
         parts = [story.summary]
         if story.why_it_matters:
-            parts.append(f"*Why it matters:* {story.why_it_matters}")
-        parts.append(f"{tag_prefix}[Read on {story.source_name}]({story.url})")
+            parts.append(f"*{why_label}:* {story.why_it_matters}")
+        read_link = (
+            f"[閱讀原文（{story.source_name}）]({story.url})"
+            if zh
+            else f"[Read on {story.source_name}]({story.url})"
+        )
+        parts.append(f"{tag_prefix}{read_link}")
         value = _truncate("\n".join(parts), MAX_FIELD_VALUE)
 
         fields.append({"name": name, "value": value, "inline": False})
 
-    description = _truncate(f"**TL;DR:** {corner.tldr}", MAX_DESCRIPTION)
+    description = _truncate(f"**{tldr_label}：** {corner.tldr}" if zh else f"**{tldr_label}:** {corner.tldr}", MAX_DESCRIPTION)
     if not fields:
-        description = _truncate(f"{description}\n\n_No qualifying new stories today._", MAX_DESCRIPTION)
+        description = _truncate(f"{description}\n\n{empty_msg}", MAX_DESCRIPTION)
 
     footer_bits = [date_label]
     if corner.fetched_count:
-        footer_bits.append(f"{len(corner.stories)} picks from {corner.fetched_count} candidates")
+        footer_bits.append(
+            f"精選 {len(corner.stories)} 則（共 {corner.fetched_count} 則候選）"
+            if zh
+            else f"{len(corner.stories)} picks from {corner.fetched_count} candidates"
+        )
     if corner.model_used and corner.model_used != "none":
         footer_bits.append(f"via {corner.model_used}")
 

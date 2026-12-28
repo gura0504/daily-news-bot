@@ -78,3 +78,13 @@ def test_discord_notifier_routes_per_corner_webhooks(monkeypatch):
 
     assert route_default.called
     assert route_tech.called
+
+
+def test_chinese_corner_embed_uses_localized_labels():
+    corner = _make_corner("global", story_count=1)
+    corner.language = "Traditional Chinese (繁體中文)"
+    embed = build_corner_embed(corner, "Mon, Dec 28, 2026")
+    assert embed["description"].startswith("**重點摘要：**")
+    assert "*為何重要:*" in embed["fields"][0]["value"]
+    assert "閱讀原文（BBC）" in embed["fields"][0]["value"]
+

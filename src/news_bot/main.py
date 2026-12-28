@@ -87,12 +87,15 @@ def run_pipeline(
                 len(fresh_items),
             )
 
+            corner_language = corner.language or config.language
             if summarizer is not None:
                 summary = summarizer.summarize_corner(
-                    corner, fresh_items, language=config.language
+                    corner, fresh_items, language=corner_language
                 )
             else:
-                summary = build_extractive_summary(corner, fresh_items)
+                summary = build_extractive_summary(
+                    corner, fresh_items, language=corner_language
+                )
 
             summaries.append(summary)
             urls_to_mark.extend(story.url for story in summary.stories)

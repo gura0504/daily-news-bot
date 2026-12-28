@@ -49,7 +49,11 @@ class _CornerDigestSchema(BaseModel):
     )
 
 
-def build_extractive_summary(corner: CornerConfig, items: list[NewsItem]) -> CornerSummary:
+def build_extractive_summary(
+    corner: CornerConfig,
+    items: list[NewsItem],
+    language: str = "English",
+) -> CornerSummary:
     """Fallback summary when running without an LLM key (e.g. offline dry run)."""
     top = items[: corner.max_items]
     stories = [
@@ -79,6 +83,7 @@ def build_extractive_summary(corner: CornerConfig, items: list[NewsItem]) -> Cor
         model_used="extractive-fallback",
         fetched_count=len(items),
         discord_webhook_env=corner.discord_webhook_env,
+        language=language,
     )
 
 
@@ -183,6 +188,7 @@ class GeminiSummarizer(BaseSummarizer):
                 model_used="none",
                 fetched_count=0,
                 discord_webhook_env=corner.discord_webhook_env,
+                language=language,
             )
 
         candidates = items[:MAX_CANDIDATE_ITEMS]
@@ -261,4 +267,5 @@ class GeminiSummarizer(BaseSummarizer):
             model_used=used_model,
             fetched_count=len(items),
             discord_webhook_env=corner.discord_webhook_env,
+            language=language,
         )

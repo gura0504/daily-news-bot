@@ -18,6 +18,8 @@ def test_load_default_corners_yaml():
     enabled = cfg.get_enabled_corners()
     enabled_ids = [c.id for c in enabled]
     assert enabled_ids == ["global", "tech_ai"]
+    assert enabled[0].language == "Traditional Chinese (繁體中文)"
+    assert enabled[1].language is None
 
     all_ids = {c.id for c in cfg.corners}
     assert {"global", "tech_ai", "stocks", "politics", "music", "live_shows", "restaurants"}.issubset(all_ids)

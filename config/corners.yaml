@@ -34,13 +34,15 @@ corners:
   # ACTIVE CORNERS
   # ----------------------------------------------------------------------------
   - id: "global"
-    name: "Global Big News"
+    name: "全球重點新聞 (Global Big News)"
     emoji: "🌐"
     color: "#2563EB"
     enabled: true
+    language: "Traditional Chinese (繁體中文)"
     max_items: 5
     lookback_hours: 36
     focus_instructions: |
+      請以自然、流暢的新聞繁體中文撰寫標題、摘要、重點分析與標籤（保留專有名詞或常見英文縮寫如 AI、US、EU、GDP）。
       Prioritize the biggest global developments that an informed reader needs to know today:
       major geopolitical shifts, macroeconomy, central banks, global trade, climate/energy milestones,
       and major breaking events. Avoid local crime blotters, celebrity gossip, and sports recaps.
