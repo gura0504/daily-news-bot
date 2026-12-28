@@ -172,30 +172,66 @@ corners:
           when: "1d"
 
   - id: "music"
-    name: "Music & Releases"
+    name: "日本音樂精選 (Japan Music)"
     emoji: "🎵"
     color: "#EC4899"
-    enabled: false
-    max_items: 4
+    enabled: true
+    language: "Traditional Chinese (繁體中文)"
+    max_items: 6
     lookback_hours: 48
     focus_instructions: |
-      Highlight notable new album/single announcements, artist collaborations,
-      industry news, and critically acclaimed releases.
+      請以自然、流暢的新聞繁體中文撰寫標題、摘要與重點分析；歌手、樂團、Vocaloid P、歌曲與專輯名稱請保留原文日文或英文（例如 YOASOBI、ヨルシカ、米津玄師、初音ミク、Fuji Rock 等）。
+      重點挑選以下四大類日本音樂焦點，並盡量兼顧多元風格：
+      1. 重要新作發行：話題新單曲、專輯、MV、動畫 OP/ED 合作曲（主流 J-Pop 與獨立音樂皆可）
+      2. J-Rock / 獨立樂團與大型音樂祭：樂團動向、專場、Fuji Rock / Summer Sonic / ROCK IN JAPAN 等消息
+      3. Vocaloid / 歌い手 / 網路音樂圈：知名 Vocaloid P 新曲、ボカコレ、初音ミク / 歌い手活動與企劃
+      4. 香港及亞洲巡演資訊：日本歌手、樂團或動漫音樂人來港或亞洲巡演、開票日期與場地消息（若來源有提及日期、場館或售票時間，務必寫清楚）
+      請略過純偶像寫真、綜藝花邊或過於瑣碎的商演宣傳。
     sources:
       - type: "rss"
-        name: "Pitchfork News"
-        url: "https://pitchfork.com/feed/feed-news/rss"
+        name: "Spincoaster"
+        url: "https://spincoaster.com/feed"
         max_items: 10
       - type: "rss"
-        name: "NME Music"
-        url: "https://www.nme.com/news/music/feed"
+        name: "BARKS"
+        url: "https://barks.jp/feed/"
         max_items: 10
       - type: "google_news"
-        name: "Music Releases"
-        query: "\"new album\" OR \"new single\" OR \"music release\""
+        name: "音楽ナタリー"
+        query: "site:natalie.mu/music"
+        max_items: 12
+        params:
+          hl: "ja"
+          gl: "JP"
+          ceid: "JP:ja"
+          when: "2d"
+      - type: "google_news"
+        name: "Billboard Japan / Rockin'On"
+        query: "(site:billboard-japan.com OR site:rockinon.com) (新曲 OR アルバム OR MV OR ツアー OR フェス OR アニメ OR ライブ)"
+        max_items: 10
+        params:
+          hl: "ja"
+          gl: "JP"
+          ceid: "JP:ja"
+          when: "2d"
+      - type: "google_news"
+        name: "Vocaloid & Utaite"
+        query: "(ボカロ OR VOCALOID OR 初音ミク OR 歌い手 OR Synthesizer V OR ボカコレ) (新曲 OR ライブ OR アルバム OR MV OR 公開)"
+        max_items: 10
+        params:
+          hl: "ja"
+          gl: "JP"
+          ceid: "JP:ja"
+          when: "3d"
+      - type: "google_news"
+        name: "日本藝人香港/亞巡消息"
+        query: "(\"香港\" OR \"亞洲巡演\" OR \"亞巡\") (\"日本\" OR \"J-POP\" OR \"J-Rock\" OR \"日團\" OR \"VOCALOID\" OR \"動漫歌手\") (\"演唱會\" OR \"Live\" OR \"門票\" OR \"專場\")"
         max_items: 8
         params:
-          when: "2d"
+          hl: "zh-HK"
+          gl: "HK"
+          ceid: "HK:zh-Hant"
+          when: "7d"
 
   - id: "live_shows"
     name: "Live Shows & Concerts"

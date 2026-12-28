@@ -9,10 +9,10 @@ A \$0/month, scalable daily news digest bot hosted on **GitHub Actions**, summar
   - **Enabled out of the box**:
     - 🌐 **全球重點新聞 (Global Big News)** (`global`, 繁體中文) — BBC World, NPR World, The Guardian World, Google News World
     - 🤖 **Tech, AI & Software Engineering** (`tech_ai`, English) — Hacker News, TechCrunch AI, Ars Technica, The Verge, GitHub Blog, Simon Willison, Lobsters
+    - 🎵 **日本音樂精選 (Japan Music)** (`music`, 繁體中文) — Spincoaster, BARKS, 音楽ナタリー, Billboard Japan / Rockin'On, Vocaloid & Utaite, plus HK/Asia Japan live show announcements
   - **Pre-configured & ready to flip on** (`enabled: false` -> `true`):
     - 📈 **Stocks & Markets** (`stocks`)
     - 🏛️ **Politics & Policy** (`politics`)
-    - 🎵 **Music & Releases** (`music`)
     - 🎤 **Live Shows & Concerts** (`live_shows`)
     - 🍽️ **Restaurants & Dining** (`restaurants`)
 - **Free Gemini Summarization**: Uses the official `google-genai` SDK with structured JSON output, URL grounding, and automatic fallback across free-tier models (`gemini-helium` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`).

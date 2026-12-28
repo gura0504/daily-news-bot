@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+import time
 from urllib.parse import quote_plus
 
 import httpx
@@ -11,9 +13,13 @@ from news_bot.models import NewsItem
 from news_bot.sources.base import BaseSource
 from news_bot.sources.rss import RSSSource
 
+logger = logging.getLogger(__name__)
+
 
 class GoogleNewsSource(BaseSource):
     """Fetches topic/keyword headlines from Google News RSS search."""
+
+    _last_request_ts: float = 0.0
 
     def __init__(self) -> None:
         self._rss = RSSSource()
@@ -44,4 +50,20 @@ class GoogleNewsSource(BaseSource):
             max_items=source.max_items,
             keywords=source.keywords,
         )
-        return self._rss.fetch(delegated, client)
+
+        # Gentle pacing across multiple Google News RSS queries to avoid 429 responses
+        elapsed = time.monotonic() - GoogleNewsSource._last_request_ts
+        if elapsed < 1.2:
+            time.sleep(1.2 - elapsed)
+
+        for attempt in range(2):
+            GoogleNewsSource._last_request_ts = time.monotonic()
+            try:
+                return self._rss.fetch(delegated, client)
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code == 429 and attempt == 0:
+                    logger.warning("Google News [%s] returned 429; retrying after 4s", source.name)
+                    time.sleep(4.0)
+                    continue
+                raise
+        return []
