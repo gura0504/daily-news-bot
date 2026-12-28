@@ -18,6 +18,7 @@ class NewsItem:
     published_at: datetime | None = None
     score: int | None = None
     comments_url: str | None = None
+    priority: bool = False
     tags: list[str] = field(default_factory=list)
 
     @property

@@ -68,12 +68,15 @@ def fetch_corner_items(
                 continue
             if item.item_id in seen_ids:
                 continue
+            if source.priority:
+                item.priority = True
             seen_ids.add(item.item_id)
             collected.append(item)
 
-    # Sort newest first (items with no timestamp come after dated items, sorted by score)
+    # Sort priority watchlist items first, then newest first
     collected.sort(
         key=lambda i: (
+            i.priority,
             i.published_at is not None,
             i.published_at or datetime.min.replace(tzinfo=timezone.utc),
             i.score or 0,

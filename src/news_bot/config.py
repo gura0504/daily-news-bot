@@ -20,6 +20,7 @@ class SourceConfig:
     subreddit: str | None = None
     max_items: int = 12
     min_score: int = 0
+    priority: bool = False
     keywords: list[str] = field(default_factory=list)
     params: dict[str, Any] = field(default_factory=dict)
 
@@ -159,6 +160,7 @@ def load_config(path: str | Path) -> BotConfig:
                 subreddit=s.get("subreddit"),
                 max_items=int(s.get("max_items", 12)),
                 min_score=int(s.get("min_score", 0)),
+                priority=bool(s.get("priority", False)),
                 keywords=[str(k) for k in s.get("keywords", [])],
                 params=dict(s.get("params", {})),
             )

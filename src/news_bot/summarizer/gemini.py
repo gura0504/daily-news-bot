@@ -18,7 +18,7 @@ from news_bot.summarizer.base import BaseSummarizer
 
 logger = logging.getLogger(__name__)
 
-MAX_CANDIDATE_ITEMS = 45
+MAX_CANDIDATE_ITEMS = 55
 
 
 class _StorySchema(BaseModel):
@@ -143,6 +143,8 @@ class GeminiSummarizer(BaseSummarizer):
         lines.append("\nCandidate items:")
         for idx, item in enumerate(candidates):
             meta_parts = [f"source={item.source_name}"]
+            if item.priority:
+                meta_parts.append("PRIORITY_WATCHLIST")
             if item.score is not None:
                 meta_parts.append(f"score={item.score}")
             if item.published_at is not None:

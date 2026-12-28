@@ -103,3 +103,46 @@ def test_google_news_source_builds_query_url():
     assert route.called
     assert "when%3A1d" in str(route.calls[0].request.url)
     assert len(items) == 2
+
+
+@respx.mock
+def test_priority_sources_sort_first():
+    from news_bot.config import CornerConfig
+    from news_bot.sources import fetch_corner_items
+
+    respx.get("https://feeds.example.com/general.xml").mock(
+        return_value=httpx.Response(200, text=SAMPLE_RSS)
+    )
+    priority_rss = SAMPLE_RSS.replace(
+        "New AI Coding Agent Released", "OddRe: Releases First Album"
+    ).replace(
+        "https://example.com/ai-agent", "https://example.com/oddre"
+    ).replace(
+        "Mon, 28 Dec 2026 06:00:00 GMT", "Sun, 27 Dec 2026 06:00:00 GMT"
+    )
+    respx.get("https://feeds.example.com/watchlist.xml").mock(
+        return_value=httpx.Response(200, text=priority_rss)
+    )
+
+    corner = CornerConfig(
+        id="music",
+        name="Japan Music",
+        lookback_hours=72,
+        sources=[
+            SourceConfig(type="rss", name="General", url="https://feeds.example.com/general.xml", max_items=2),
+            SourceConfig(
+                type="rss",
+                name="Watchlist",
+                url="https://feeds.example.com/watchlist.xml",
+                priority=True,
+                keywords=["OddRe:"],
+                max_items=2,
+            ),
+        ],
+    )
+    with httpx.Client() as client:
+        items = fetch_corner_items(corner, client)
+
+    assert items[0].title == "OddRe: Releases First Album"
+    assert items[0].priority is True
+
