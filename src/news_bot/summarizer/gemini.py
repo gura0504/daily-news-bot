@@ -1,0 +1,264 @@
+"""Gemini API summarizer using the official google-genai SDK with free-tier fallback."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import time
+from typing import Any
+
+from google import genai
+from google.genai import types
+from pydantic import BaseModel, Field
+
+from news_bot.config import CornerConfig, SummarizerConfig
+from news_bot.models import CornerSummary, DigestStory, NewsItem
+from news_bot.summarizer.base import BaseSummarizer
+
+logger = logging.getLogger(__name__)
+
+MAX_CANDIDATE_ITEMS = 45
+
+
+class _StorySchema(BaseModel):
+    source_index: int = Field(
+        description="Index [0..N-1] of the primary source item from the candidate list."
+    )
+    headline: str = Field(
+        description="Crisp, specific headline (max 110 characters, no clickbait)."
+    )
+    summary: str = Field(
+        description="1 to 2 concise sentences summarizing what happened and key facts/numbers."
+    )
+    why_it_matters: str = Field(
+        description="1 short sentence explaining the practical impact or takeaway."
+    )
+    tags: list[str] = Field(
+        default_factory=list,
+        description="1 to 3 short topic tags (e.g., AI, Security, Economy, Release).",
+    )
+
+
+class _CornerDigestSchema(BaseModel):
+    tldr: str = Field(
+        description="1 to 2 sentences capturing the overarching theme across this corner today."
+    )
+    stories: list[_StorySchema] = Field(
+        description="Top deduplicated, high-signal stories ordered by importance."
+    )
+
+
+def build_extractive_summary(corner: CornerConfig, items: list[NewsItem]) -> CornerSummary:
+    """Fallback summary when running without an LLM key (e.g. offline dry run)."""
+    top = items[: corner.max_items]
+    stories = [
+        DigestStory(
+            headline=item.title[:110],
+            summary=item.summary or "See source link for full details.",
+            why_it_matters="Selected automatically by recency/score (LLM summarization skipped).",
+            source_name=item.source_name,
+            url=item.url,
+            tags=item.tags[:3],
+        )
+        for item in top
+    ]
+    tldr = (
+        f"Top {len(stories)} headline(s) from {corner.name} "
+        f"(gathered from {len(items)} candidate items)."
+        if stories
+        else f"No fresh stories found for {corner.name} today."
+    )
+    return CornerSummary(
+        corner_id=corner.id,
+        name=corner.name,
+        emoji=corner.emoji,
+        color=corner.color,
+        tldr=tldr,
+        stories=stories,
+        model_used="extractive-fallback",
+        fetched_count=len(items),
+        discord_webhook_env=corner.discord_webhook_env,
+    )
+
+
+class GeminiSummarizer(BaseSummarizer):
+    """Summarizes news corners via Google AI Studio free-tier Gemini models."""
+
+    def __init__(
+        self,
+        config: SummarizerConfig,
+        api_key: str | None = None,
+        client: Any | None = None,
+    ) -> None:
+        self.config = config
+        self._api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        if client is not None:
+            self._client = client
+        else:
+            if not self._api_key:
+                raise RuntimeError(
+                    "GEMINI_API_KEY environment variable is not set. "
+                    "Get a free key at https://aistudio.google.com/apikey"
+                )
+            self._client = genai.Client(api_key=self._api_key)
+
+        env_model = os.environ.get("GEMINI_MODEL", "").strip()
+        models = list(config.models)
+        if env_model:
+            models = [env_model] + [m for m in models if m != env_model]
+        self.models = models or ["gemini-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+
+    def _build_prompt(
+        self,
+        corner: CornerConfig,
+        candidates: list[NewsItem],
+        language: str,
+    ) -> tuple[str, str]:
+        system_instruction = (
+            "You are a sharp, objective daily news editor curating a high-signal morning briefing.\n"
+            f"- Write all output in {language}.\n"
+            "- Merge duplicate coverage of the same event across outlets into ONE story.\n"
+            "- Prioritize real impact, major announcements, releases, and developments.\n"
+            "- Skip clickbait, listicles, promotional fluff, and minor rumors.\n"
+            "- Be strictly factual and grounded ONLY in the candidate items provided.\n"
+            "- Always reference each story using its exact integer `source_index` from the candidate list."
+        )
+
+        lines: list[str] = [
+            f"Corner: {corner.name}",
+            f"Target number of stories: up to {corner.max_items} (fewer if there are fewer distinct high-signal stories).",
+        ]
+        if corner.focus_instructions:
+            lines.append(f"Corner focus guidelines:\n{corner.focus_instructions}")
+
+        lines.append("\nCandidate items:")
+        for idx, item in enumerate(candidates):
+            meta_parts = [f"source={item.source_name}"]
+            if item.score is not None:
+                meta_parts.append(f"score={item.score}")
+            if item.published_at is not None:
+                meta_parts.append(f"published={item.published_at.strftime('%Y-%m-%d %H:%M UTC')}")
+            meta = ", ".join(meta_parts)
+            snippet = f" | Snippet: {item.summary}" if item.summary else ""
+            lines.append(f"[{idx}] {item.title} ({meta}){snippet}")
+
+        return system_instruction, "\n".join(lines)
+
+    def _call_model(self, model_name: str, system_instruction: str, user_prompt: str) -> _CornerDigestSchema:
+        response = self._client.models.generate_content(
+            model=model_name,
+            contents=user_prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                temperature=self.config.temperature,
+                response_mime_type="application/json",
+                response_schema=_CornerDigestSchema,
+            ),
+        )
+
+        parsed = getattr(response, "parsed", None)
+        if isinstance(parsed, _CornerDigestSchema):
+            return parsed
+
+        raw_text = (getattr(response, "text", None) or "").strip()
+        if not raw_text:
+            raise ValueError(f"Model {model_name} returned an empty response.")
+        return _CornerDigestSchema.model_validate(json.loads(raw_text))
+
+    def summarize_corner(
+        self,
+        corner: CornerConfig,
+        items: list[NewsItem],
+        language: str = "English",
+    ) -> CornerSummary:
+        if not items:
+            return CornerSummary(
+                corner_id=corner.id,
+                name=corner.name,
+                emoji=corner.emoji,
+                color=corner.color,
+                tldr=f"No new stories matched {corner.name} in the last {corner.lookback_hours}h.",
+                stories=[],
+                model_used="none",
+                fetched_count=0,
+                discord_webhook_env=corner.discord_webhook_env,
+            )
+
+        candidates = items[:MAX_CANDIDATE_ITEMS]
+        system_instruction, user_prompt = self._build_prompt(corner, candidates, language)
+
+        last_error: Exception | None = None
+        parsed: _CornerDigestSchema | None = None
+        used_model = ""
+
+        for model_name in self.models:
+            for attempt in range(2):
+                try:
+                    logger.info(
+                        "Summarizing corner [%s] (%d candidates) with model %s (attempt %d)",
+                        corner.id,
+                        len(candidates),
+                        model_name,
+                        attempt + 1,
+                    )
+                    parsed = self._call_model(model_name, system_instruction, user_prompt)
+                    used_model = model_name
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    err_str = str(exc).lower()
+                    is_transient = any(
+                        token in err_str for token in ("429", "rate", "quota", "503", "unavailable", "timeout")
+                    )
+                    logger.warning(
+                        "Gemini call failed on %s (attempt %d): %s",
+                        model_name,
+                        attempt + 1,
+                        exc,
+                    )
+                    if is_transient and attempt == 0:
+                        time.sleep(3.0)
+                        continue
+                    break
+            if parsed is not None:
+                break
+
+        if parsed is None:
+            raise RuntimeError(
+                f"All Gemini models failed for corner {corner.id!r} "
+                f"(tried {', '.join(self.models)}): {last_error}"
+            )
+
+        stories: list[DigestStory] = []
+        used_indices: set[int] = set()
+        for entry in parsed.stories:
+            idx = entry.source_index
+            if idx < 0 or idx >= len(candidates) or idx in used_indices:
+                continue
+            used_indices.add(idx)
+            src = candidates[idx]
+            stories.append(
+                DigestStory(
+                    headline=entry.headline.strip(),
+                    summary=entry.summary.strip(),
+                    why_it_matters=entry.why_it_matters.strip(),
+                    source_name=src.source_name,
+                    url=src.url,
+                    tags=[t.strip() for t in entry.tags if t.strip()][:3],
+                )
+            )
+            if len(stories) >= corner.max_items:
+                break
+
+        return CornerSummary(
+            corner_id=corner.id,
+            name=corner.name,
+            emoji=corner.emoji,
+            color=corner.color,
+            tldr=parsed.tldr.strip(),
+            stories=stories,
+            model_used=used_model,
+            fetched_count=len(items),
+            discord_webhook_env=corner.discord_webhook_env,
+        )

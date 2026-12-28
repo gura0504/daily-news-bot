@@ -1,0 +1,239 @@
+# ==============================================================================
+# Daily News Bot Configuration
+# ------------------------------------------------------------------------------
+# Add or toggle any topic corner below!
+# - Set `enabled: true` on any ready-to-use corner (stocks, politics, music,
+#   live_shows, restaurants) to activate it immediately.
+# - Add `discord_webhook_env: DISCORD_WEBHOOK_<NAME>` to any corner if you want
+#   that corner routed to its own Discord channel.
+# ==============================================================================
+
+bot:
+  timezone: "Asia/Hong_Kong"
+  language: "English"          # e.g., "English", "Traditional Chinese", "English with Traditional Chinese TL;DR"
+  dedup_retention_days: 7
+
+summarizer:
+  provider: "gemini"
+  # Free-tier Gemini models tried in order (automatically falls back on rate limit):
+  models:
+    - "gemini-helium"
+    - "gemini-3.8-flash"
+    - "gemini-3.5-flash-lite"
+  temperature: 0.2
+  request_delay_seconds: 2.0
+
+notifiers:
+  - type: "discord"
+    enabled: true
+    webhook_env: "DISCORD_WEBHOOK_URL"
+    username: "Daily News Bot"
+
+corners:
+  # ----------------------------------------------------------------------------
+  # ACTIVE CORNERS
+  # ----------------------------------------------------------------------------
+  - id: "global"
+    name: "Global Big News"
+    emoji: "🌐"
+    color: "#2563EB"
+    enabled: true
+    max_items: 5
+    lookback_hours: 36
+    focus_instructions: |
+      Prioritize the biggest global developments that an informed reader needs to know today:
+      major geopolitical shifts, macroeconomy, central banks, global trade, climate/energy milestones,
+      and major breaking events. Avoid local crime blotters, celebrity gossip, and sports recaps.
+    sources:
+      - type: "rss"
+        name: "BBC World"
+        url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+        max_items: 12
+      - type: "rss"
+        name: "NPR World"
+        url: "https://feeds.npr.org/1004/rss.xml"
+        max_items: 10
+      - type: "rss"
+        name: "The Guardian World"
+        url: "https://www.theguardian.com/world/rss"
+        max_items: 12
+      - type: "rss"
+        name: "Google News World"
+        url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en"
+        max_items: 10
+
+  - id: "tech_ai"
+    name: "Tech, AI & Software Engineering"
+    emoji: "🤖"
+    color: "#7C3AED"
+    enabled: true
+    max_items: 6
+    lookback_hours: 36
+    # Optional: uncomment to post this corner into a dedicated #tech-ai Discord channel
+    # discord_webhook_env: "DISCORD_WEBHOOK_TECH_AI"
+    focus_instructions: |
+      Focus strongly on high-signal technology industry hot topics:
+      1. AI models, agent frameworks, benchmarks, open-weight releases, and AI research breakthroughs
+      2. Coding tools, developer workflows, programming languages, and software engineering architecture
+      3. Major developer platform launches, cloud/infra shifts, security vulnerabilities, and new hardware/tech
+      Prefer concrete releases, engineering deep-dives, and ecosystem shifts over generic opinion pieces.
+    sources:
+      - type: "hackernews"
+        name: "Hacker News"
+        max_items: 15
+        min_score: 80
+        params:
+          feed: "top"
+          scan_limit: 60
+      - type: "rss"
+        name: "TechCrunch AI"
+        url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+        max_items: 10
+      - type: "rss"
+        name: "Ars Technica"
+        url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+        max_items: 10
+      - type: "rss"
+        name: "The Verge"
+        url: "https://www.theverge.com/rss/index.xml"
+        max_items: 10
+      - type: "rss"
+        name: "GitHub Blog"
+        url: "https://github.blog/feed/"
+        max_items: 8
+      - type: "rss"
+        name: "Simon Willison"
+        url: "https://simonwillison.net/atom/everything/"
+        max_items: 8
+      - type: "rss"
+        name: "Lobsters"
+        url: "https://lobste.rs/rss"
+        max_items: 10
+
+  # ----------------------------------------------------------------------------
+  # READY-TO-ENABLE CORNERS (flip `enabled: true` anytime!)
+  # ----------------------------------------------------------------------------
+  - id: "stocks"
+    name: "Stocks & Markets"
+    emoji: "📈"
+    color: "#16A34A"
+    enabled: false
+    max_items: 5
+    lookback_hours: 36
+    focus_instructions: |
+      Highlight key market movers, earnings surprises, macro catalysts (Fed/rates/CPI),
+      major index moves (S&P 500, Nasdaq, Hang Seng), and big tech / semiconductor stocks.
+      Include concrete tickers and percentage moves whenever mentioned in the source.
+    sources:
+      - type: "rss"
+        name: "MarketWatch"
+        url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+        max_items: 12
+      - type: "rss"
+        name: "CNBC Markets"
+        url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+        max_items: 12
+      - type: "google_news"
+        name: "Market Watchlist"
+        query: "(NVDA OR AAPL OR MSFT OR GOOGL OR S&P 500 OR Hang Seng) stock"
+        max_items: 10
+        params:
+          when: "1d"
+
+  - id: "politics"
+    name: "Politics & Policy"
+    emoji: "🏛️"
+    color: "#475569"
+    enabled: false
+    max_items: 4
+    lookback_hours: 36
+    focus_instructions: |
+      Focus neutrally and factually on major legislation, elections, trade tariffs,
+      tech/AI regulation, and international diplomacy. Avoid partisan commentary.
+    sources:
+      - type: "rss"
+        name: "BBC Politics"
+        url: "https://feeds.bbci.co.uk/news/politics/rss.xml"
+        max_items: 10
+      - type: "rss"
+        name: "The Guardian Politics"
+        url: "https://www.theguardian.com/politics/rss"
+        max_items: 10
+      - type: "google_news"
+        name: "Global Policy"
+        query: "international policy OR trade tariff OR AI regulation"
+        max_items: 10
+        params:
+          when: "1d"
+
+  - id: "music"
+    name: "Music & Releases"
+    emoji: "🎵"
+    color: "#EC4899"
+    enabled: false
+    max_items: 4
+    lookback_hours: 48
+    focus_instructions: |
+      Highlight notable new album/single announcements, artist collaborations,
+      industry news, and critically acclaimed releases.
+    sources:
+      - type: "rss"
+        name: "Pitchfork News"
+        url: "https://pitchfork.com/feed/feed-news/rss"
+        max_items: 10
+      - type: "rss"
+        name: "NME Music"
+        url: "https://www.nme.com/news/music/feed"
+        max_items: 10
+      - type: "google_news"
+        name: "Music Releases"
+        query: "\"new album\" OR \"new single\" OR \"music release\""
+        max_items: 8
+        params:
+          when: "2d"
+
+  - id: "live_shows"
+    name: "Live Shows & Concerts"
+    emoji: "🎤"
+    color: "#F59E0B"
+    enabled: false
+    max_items: 4
+    lookback_hours: 72
+    focus_instructions: |
+      Highlight upcoming concert tour announcements, music festivals, ticket presale dates,
+      and live performances—especially in Hong Kong, Asia, and major global tours.
+      Always include dates, city/venue, and ticket window if mentioned.
+    sources:
+      - type: "google_news"
+        name: "Concerts & Tours"
+        query: "(\"concert\" OR \"world tour\" OR \"music festival\" OR \"live show\") (\"Hong Kong\" OR \"Asia\" OR \"tickets\")"
+        max_items: 12
+        params:
+          when: "3d"
+      - type: "rss"
+        name: "NME Live"
+        url: "https://www.nme.com/news/music/feed"
+        keywords: ["tour", "concert", "festival", "live", "tickets", "arena", "stadium"]
+        max_items: 10
+
+  - id: "restaurants"
+    name: "Restaurants & Dining"
+    emoji: "🍽️"
+    color: "#EA580C"
+    enabled: false
+    max_items: 4
+    lookback_hours: 72
+    focus_instructions: |
+      Highlight noteworthy new restaurant openings, Michelin/award announcements,
+      chef pop-ups, and notable dining trends (especially Hong Kong & global food capitals).
+    sources:
+      - type: "rss"
+        name: "Eater"
+        url: "https://www.eater.com/rss/index.xml"
+        max_items: 10
+      - type: "google_news"
+        name: "Dining & Openings"
+        query: "(\"new restaurant\" OR \"Michelin\" OR \"dining\") (\"Hong Kong\" OR \"opening\" OR \"best restaurants\")"
+        max_items: 10
+        params:
+          when: "3d"
