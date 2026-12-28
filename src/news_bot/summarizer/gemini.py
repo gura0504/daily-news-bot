@@ -106,7 +106,10 @@ class GeminiSummarizer(BaseSummarizer):
                     "GEMINI_API_KEY environment variable is not set. "
                     "Get a free key at https://aistudio.google.com/apikey"
                 )
-            self._client = genai.Client(api_key=self._api_key)
+            self._client = genai.Client(
+                api_key=self._api_key,
+                http_options=types.HttpOptions(timeout=60_000),
+            )
 
         env_model = os.environ.get("GEMINI_MODEL", "").strip()
         models = list(config.models)
@@ -159,6 +162,7 @@ class GeminiSummarizer(BaseSummarizer):
                 temperature=self.config.temperature,
                 response_mime_type="application/json",
                 response_schema=_CornerDigestSchema,
+                thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             ),
         )
 
