@@ -165,7 +165,10 @@ class DiscordWebhookNotifier(BaseNotifier):
         tz = ZoneInfo(digest.timezone_name)
         local_dt = digest.generated_at.astimezone(tz)
         date_label = local_dt.strftime("%a, %b %d, %Y")
+        web_url = (digest.web_url or os.environ.get("WEB_READER_URL", "")).strip()
         header_line = f"🗞️ **Daily News Briefing — {date_label}** ({digest.timezone_name})"
+        if web_url:
+            header_line += f"\n📖 [Open Web Reader Edition](<{web_url}>)"
 
         # Group corners by target webhook URL so optional per-corner channels work seamlessly
         grouped: dict[str, list[CornerSummary]] = defaultdict(list)

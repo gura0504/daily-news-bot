@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       dry_run:
-        description: "Preview output in workflow logs without posting to Discord"
+        description: "Preview output in workflow logs without posting to Discord or publishing web page"
         type: boolean
         required: false
         default: false
@@ -23,7 +23,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: daily-news-digest
@@ -57,16 +57,29 @@ jobs:
           restore-keys: |
             news-bot-state-
 
+      - name: Restore previous web archive editions from gh-pages
+        run: |
+          mkdir -p site/data/editions
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages --depth=1
+            git checkout origin/gh-pages -- data/editions 2>/dev/null || true
+            if [ -d data/editions ]; then
+              cp -a data/editions/. site/data/editions/
+              rm -rf data
+            fi
+          fi
+
       - name: Run Daily News Bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WEB_READER_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           # Optional: add per-corner Discord webhook secrets here when routing to dedicated channels
           # DISCORD_WEBHOOK_TECH_AI: ${{ secrets.DISCORD_WEBHOOK_TECH_AI }}
           # DISCORD_WEBHOOK_STOCKS: ${{ secrets.DISCORD_WEBHOOK_STOCKS }}
         run: |
-          ARGS=("--config" "config/corners.yaml" "--state-file" "state/seen_items.json")
+          ARGS=("--config" "config/corners.yaml" "--state-file" "state/seen_items.json" "--web-dir" "site")
           if [ -n "${{ inputs.corners }}" ]; then
             ARGS+=("--corners" "${{ inputs.corners }}")
           fi
@@ -77,6 +90,19 @@ jobs:
             ARGS+=("--skip-state")
           fi
           news-bot "${ARGS[@]}"
+
+      - name: Publish Web Reader to gh-pages branch
+        if: ${{ success() && inputs.dry_run != true }}
+        run: |
+          PUBLISH_DIR="$(mktemp -d)"
+          cp -a site/. "${PUBLISH_DIR}/"
+          git -C "${PUBLISH_DIR}" init -b gh-pages
+          git -C "${PUBLISH_DIR}" config user.name "github-actions[bot]"
+          git -C "${PUBLISH_DIR}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "${PUBLISH_DIR}" add -A
+          git -C "${PUBLISH_DIR}" commit -m "Publish daily news edition ($(date -u +%Y-%m-%d))"
+          git -C "${PUBLISH_DIR}" remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git -C "${PUBLISH_DIR}" push --force origin gh-pages
 
       - name: Save deduplication state
         if: ${{ success() && inputs.dry_run != true }}

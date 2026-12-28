@@ -71,3 +71,4 @@ class DigestPayload:
     generated_at: datetime
     timezone_name: str
     corners: list[CornerSummary] = field(default_factory=list)
+    web_url: str | None = None

@@ -1,13 +1,14 @@
 # Daily News Bot
 
-A \$0/month, scalable daily news digest bot hosted on **GitHub Actions**, summarized with the **Google Gemini API (free tier)**, and delivered to **Discord** as rich, color-coded embeds.
+A \$0/month, scalable daily news digest bot hosted on **GitHub Actions**, summarized with the **Google Gemini API (free tier)**, delivered to **Discord** as rich embeds, and published automatically to an editorial **GitHub Pages Web Reader**.
 
 ## Features
 
-- **Corner-Based Architecture**: Configured declaratively in [`config/corners.yaml`](config/corners.yaml).
+- **Editorial Web Reader (`site/`)**: Automatically published to GitHub Pages every morning with **Paper / Sepia / Night** reading themes, font-size controls, corner tabs, search, read-progress tracking, saved reading list, and 90-day edition archive. Every Discord message links directly to the web edition.
+- **Corner-Based Architecture**: Configured declaratively in [`config/corners.yaml`](config/corners.yaml) with per-corner language overrides.
   - **Enabled out of the box**:
-    - 🌐 **Global Big News** (`global`) — BBC World, NPR World, The Guardian World, Google News World
-    - 🤖 **Tech, AI & Software Engineering** (`tech_ai`) — Hacker News, TechCrunch AI, Ars Technica, The Verge, GitHub Blog, Simon Willison, Lobsters
+    - 🌐 **全球重點新聞 (Global Big News)** (`global`, 繁體中文) — BBC World, NPR World, The Guardian World, Google News World
+    - 🤖 **Tech, AI & Software Engineering** (`tech_ai`, English) — Hacker News, TechCrunch AI, Ars Technica, The Verge, GitHub Blog, Simon Willison, Lobsters
   - **Pre-configured & ready to flip on** (`enabled: false` -> `true`):
     - 📈 **Stocks & Markets** (`stocks`)
     - 🏛️ **Politics & Policy** (`politics`)

@@ -6,5 +6,6 @@ venv/
 .pytest_cache/
 .env
 state/seen_items.json
+site/data/
 dist/
 build/

@@ -18,6 +18,7 @@ from news_bot.sources import fetch_corner_items
 from news_bot.sources.base import build_http_client
 from news_bot.state import StateStore
 from news_bot.summarizer import build_extractive_summary, create_summarizer
+from news_bot.web_publisher import publish_web_edition
 
 logger = logging.getLogger("news_bot")
 
@@ -52,11 +53,13 @@ def run_pipeline(
     *,
     only_corners: list[str] | None = None,
     state_path: str = "state/seen_items.json",
+    web_dir: str | None = None,
+    web_url: str | None = None,
     dry_run: bool = False,
     no_llm: bool = False,
     skip_state: bool = False,
 ) -> DigestPayload:
-    """Execute the full fetch -> dedup -> summarize -> deliver pipeline."""
+    """Execute the full fetch -> dedup -> summarize -> publish -> deliver pipeline."""
     corners = config.get_enabled_corners(only_corners)
     if not corners:
         raise ValueError("No enabled corners found in configuration.")
@@ -103,11 +106,16 @@ def run_pipeline(
             if summarizer is not None and idx < len(corners) - 1 and config.summarizer.request_delay_seconds > 0:
                 time.sleep(config.summarizer.request_delay_seconds)
 
+        resolved_web_url = (web_url or os.environ.get("WEB_READER_URL", "")).strip() or None
         digest = DigestPayload(
             generated_at=datetime.now(timezone.utc),
             timezone_name=config.timezone,
             corners=summaries,
+            web_url=resolved_web_url,
         )
+
+        if web_dir:
+            publish_web_edition(digest, web_dir)
 
         if dry_run:
             print(format_console_preview(digest))
@@ -129,7 +137,7 @@ def run_pipeline(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Daily News Bot — fetch, summarize with Gemini, and send to Discord."
+        description="Daily News Bot — fetch, summarize with Gemini, publish web edition, and send to Discord."
     )
     parser.add_argument(
         "--config",
@@ -140,6 +148,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--state-file",
         default="state/seen_items.json",
         help="Path to deduplication state file (default: state/seen_items.json).",
+    )
+    parser.add_argument(
+        "--web-dir",
+        default="",
+        help="Optional path to static web reader directory (e.g. site) to write JSON archive editions.",
+    )
+    parser.add_argument(
+        "--web-url",
+        default="",
+        help="Optional public URL of the web reader to include in Discord notifications.",
     )
     parser.add_argument(
         "--corners",
@@ -183,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
         config,
         only_corners=only_corners,
         state_path=args.state_file,
+        web_dir=args.web_dir.strip() or None,
+        web_url=args.web_url.strip() or None,
         dry_run=args.dry_run,
         no_llm=args.no_llm,
         skip_state=args.skip_state,
