@@ -15,13 +15,13 @@ bot:
 
 summarizer:
   provider: "gemini"
-  # Free-tier Gemini models tried in order (automatically falls back on rate limit / 503):
+  # Free-tier Gemini models tried in order (automatically promotes working model across corners):
   models:
+    - "gemini-3.6-flash"
+    - "gemini-3.5-flash-lite"
     - "gemini-helium"
     - "gemini-4-hydrogen"
     - "gemini-3.8-flash"
-    - "gemini-3.6-flash"
-    - "gemini-3.5-flash-lite"
     - "gemini-3.1-flash-lite"
   temperature: 0.2
   request_delay_seconds: 2.0

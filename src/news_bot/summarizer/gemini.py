@@ -108,7 +108,7 @@ class GeminiSummarizer(BaseSummarizer):
                 )
             self._client = genai.Client(
                 api_key=self._api_key,
-                http_options=types.HttpOptions(timeout=60_000),
+                http_options=types.HttpOptions(timeout=40_000),
             )
 
         env_model = os.environ.get("GEMINI_MODEL", "").strip()
@@ -242,6 +242,10 @@ class GeminiSummarizer(BaseSummarizer):
                 f"All Gemini models failed for corner {corner.id!r} "
                 f"(tried {', '.join(self.models)}): {last_error}"
             )
+
+        # Promote the working model to the front for subsequent corners in this run
+        if used_model and used_model in self.models and self.models[0] != used_model:
+            self.models = [used_model] + [m for m in self.models if m != used_model]
 
         stories: list[DigestStory] = []
         used_indices: set[int] = set()
