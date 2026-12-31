@@ -18,7 +18,7 @@ from news_bot.sources import fetch_corner_items
 from news_bot.sources.base import build_http_client
 from news_bot.state import StateStore
 from news_bot.summarizer import build_extractive_summary, create_summarizer
-from news_bot.web_publisher import publish_web_edition
+from news_bot.web_publisher import load_recent_covered_stories, publish_web_edition
 
 logger = logging.getLogger("news_bot")
 
@@ -76,24 +76,53 @@ def run_pipeline(
 
     summarizer = create_summarizer(config.summarizer) if use_llm else None
     summaries: list[CornerSummary] = []
-    urls_to_mark: list[str] = []
+    delivered_records: list[tuple[str, list[str], list[str]]] = []
 
     with build_http_client() as client:
         for idx, corner in enumerate(corners):
             logger.info("=== Processing corner: %s (%s) ===", corner.name, corner.id)
             raw_items = fetch_corner_items(corner, client)
-            fresh_items = raw_items if skip_state else state.filter_unseen(raw_items)
+
+            recent_stories = (
+                []
+                if (skip_state or not web_dir)
+                else load_recent_covered_stories(
+                    web_dir,
+                    corner.id,
+                    lookback_days=max(1, min(config.dedup_retention_days, 7)),
+                )
+            )
+            archive_titles = [r["headline"] for r in recent_stories if r.get("headline")]
+            archive_urls = {r["url"].strip().rstrip("/").lower() for r in recent_stories if r.get("url")}
+
+            if skip_state:
+                fresh_items = raw_items
+            else:
+                fresh_items = state.filter_unseen(
+                    [
+                        item
+                        for item in raw_items
+                        if item.url.strip().rstrip("/").lower() not in archive_urls
+                    ],
+                    corner_id=corner.id,
+                    extra_seen_titles=archive_titles,
+                )
+
             logger.info(
-                "Corner [%s]: %d fetched -> %d unseen candidate(s)",
+                "Corner [%s]: %d distinct candidate(s) -> %d unseen (editorial memory: %d recent)",
                 corner.id,
                 len(raw_items),
                 len(fresh_items),
+                len(recent_stories),
             )
 
             corner_language = corner.language or config.language
             if summarizer is not None:
                 summary = summarizer.summarize_corner(
-                    corner, fresh_items, language=corner_language
+                    corner,
+                    fresh_items,
+                    language=corner_language,
+                    recent_stories=recent_stories,
                 )
             else:
                 summary = build_extractive_summary(
@@ -101,7 +130,14 @@ def run_pipeline(
                 )
 
             summaries.append(summary)
-            urls_to_mark.extend(story.url for story in summary.stories)
+            corner_urls: list[str] = []
+            corner_titles: list[str] = []
+            for story in summary.stories:
+                corner_urls.append(story.url)
+                corner_urls.extend(story.related_urls)
+                corner_titles.append(story.headline)
+                corner_titles.extend(story.related_titles)
+            delivered_records.append((corner.id, corner_urls, corner_titles))
 
             if summarizer is not None and idx < len(corners) - 1 and config.summarizer.request_delay_seconds > 0:
                 time.sleep(config.summarizer.request_delay_seconds)
@@ -127,10 +163,21 @@ def run_pipeline(
                 notifier = create_notifier(notifier_cfg)
                 notifier.send(digest, client)
 
-    if not dry_run and not skip_state and urls_to_mark:
-        state.mark_urls_seen(urls_to_mark)
+    if not dry_run and not skip_state and delivered_records:
+        total_urls = 0
+        total_titles = 0
+        for corner_id, urls, titles in delivered_records:
+            if urls or titles:
+                state.mark_delivered(urls=urls, titles=titles, corner_id=corner_id)
+                total_urls += len(urls)
+                total_titles += len(titles)
         state.save()
-        logger.info("Saved %d delivered story URL(s) to %s", len(urls_to_mark), state_path)
+        logger.info(
+            "Saved %d delivered/related URL(s) and %d title(s) to %s",
+            total_urls,
+            total_titles,
+            state_path,
+        )
 
     return digest
 

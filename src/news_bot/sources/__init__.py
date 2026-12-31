@@ -8,6 +8,7 @@ import logging
 import httpx
 
 from news_bot.config import CornerConfig, SourceConfig
+from news_bot.dedup import cluster_candidates
 from news_bot.models import NewsItem
 from news_bot.sources.base import BaseSource
 from news_bot.sources.google_news import GoogleNewsSource
@@ -45,7 +46,7 @@ def fetch_corner_items(
     client: httpx.Client,
     now: datetime | None = None,
 ) -> list[NewsItem]:
-    """Fetch, filter by recency, and deduplicate items across all sources in a corner."""
+    """Fetch, filter by recency, cluster same-day duplicates, and rank candidates."""
     ref = now or datetime.now(timezone.utc)
     collected: list[NewsItem] = []
     seen_ids: set[str] = set()
@@ -73,14 +74,24 @@ def fetch_corner_items(
             seen_ids.add(item.item_id)
             collected.append(item)
 
-    # Sort priority watchlist items first, then newest first
-    collected.sort(
+    clustered = cluster_candidates(collected)
+    if len(clustered) < len(collected):
+        logger.info(
+            "Corner [%s]: clustered %d raw item(s) into %d distinct candidate(s)",
+            corner.id,
+            len(collected),
+            len(clustered),
+        )
+
+    # Sort priority watchlist items first, then multi-outlet buzz, then newest/highest-score
+    clustered.sort(
         key=lambda i: (
             i.priority,
+            min(i.outlets_covering, 5),
             i.published_at is not None,
             i.published_at or datetime.min.replace(tzinfo=timezone.utc),
             i.score or 0,
         ),
         reverse=True,
     )
-    return collected
+    return clustered

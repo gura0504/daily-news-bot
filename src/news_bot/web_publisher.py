@@ -155,3 +155,53 @@ def publish_web_edition(
         data_dir,
     )
     return edition_path
+
+
+def load_recent_covered_stories(
+    site_dir: str | Path,
+    corner_id: str,
+    *,
+    lookback_days: int = 6,
+    exclude_date: str | None = None,
+    max_stories: int = 35,
+) -> list[dict[str, Any]]:
+    """Load recent covered headlines & short summaries for a corner from saved web editions."""
+    editions_dir = Path(site_dir) / "data" / "editions"
+    if not editions_dir.exists():
+        return []
+
+    edition_files = sorted(editions_dir.glob("*.json"), reverse=True)
+    recent: list[dict[str, Any]] = []
+    days_scanned = 0
+
+    for path in edition_files:
+        ed_date = path.stem
+        if exclude_date and ed_date == exclude_date:
+            continue
+        if days_scanned >= lookback_days:
+            break
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        days_scanned += 1
+        for corner in payload.get("corners", []):
+            if corner.get("id") != corner_id:
+                continue
+            for story in corner.get("stories", []):
+                headline = str(story.get("headline", "")).strip()
+                if not headline:
+                    continue
+                recent.append(
+                    {
+                        "date": str(payload.get("date", ed_date)),
+                        "headline": headline,
+                        "summary": str(story.get("summary", "")).strip()[:140],
+                        "url": str(story.get("url", "")).strip(),
+                        "tags": list(story.get("tags", [])),
+                    }
+                )
+                if len(recent) >= max_stories:
+                    return recent
+    return recent
+

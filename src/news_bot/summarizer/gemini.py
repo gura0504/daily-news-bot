@@ -25,6 +25,13 @@ class _StorySchema(BaseModel):
     source_index: int = Field(
         description="Index [0..N-1] of the primary source item from the candidate list."
     )
+    related_source_indices: list[int] = Field(
+        default_factory=list,
+        description=(
+            "All OTHER candidate indices [0..N-1] covering the exact same event/announcement "
+            "that were merged into this story (used so duplicate links are not repeated tomorrow)."
+        ),
+    )
     headline: str = Field(
         description="Crisp, specific headline (max 110 characters, no clickbait)."
     )
@@ -45,7 +52,7 @@ class _CornerDigestSchema(BaseModel):
         description="1 to 2 sentences capturing the overarching theme across this corner today."
     )
     stories: list[_StorySchema] = Field(
-        description="Top deduplicated, high-signal stories ordered by importance."
+        description="Top deduplicated, high-signal, genuinely NEW stories ordered by importance."
     )
 
 
@@ -64,6 +71,8 @@ def build_extractive_summary(
             source_name=item.source_name,
             url=item.url,
             tags=item.tags[:3],
+            related_urls=list(item.duplicate_urls),
+            related_titles=[item.title, *item.duplicate_titles],
         )
         for item in top
     ]
@@ -122,29 +131,48 @@ class GeminiSummarizer(BaseSummarizer):
         corner: CornerConfig,
         candidates: list[NewsItem],
         language: str,
+        recent_stories: list[dict[str, Any]] | None = None,
     ) -> tuple[str, str]:
+        is_zh = any(tok in (language or "").lower() for tok in ("chinese", "zh", "中文", "繁體", "简体"))
+        update_tag = "[追蹤更新]" if is_zh else "[Update]"
+
         system_instruction = (
-            "You are a sharp, objective daily news editor curating a high-signal morning briefing.\n"
+            "You are a sharp, objective daily news editor curating a high-signal, NOVELTY-FIRST morning briefing.\n"
             f"- Write all output in {language}.\n"
-            "- Merge duplicate coverage of the same event across outlets into ONE story.\n"
-            "- Prioritize real impact, major announcements, releases, and developments.\n"
-            "- Skip clickbait, listicles, promotional fluff, and minor rumors.\n"
+            "- Merge duplicate coverage of the same event across outlets into ONE story, and list ALL merged duplicate indices in `related_source_indices`.\n"
+            "- Prioritize genuinely NEW, high-value developments (stories with `outlets_covering>=2` or high community `score` are strong value signals).\n"
+            "- STRICT ANTI-REPETITION RULE: If an `ALREADY COVERED RECENTLY` list is provided, DO NOT repeat the same event, release, MV, or announcement even if reported by a different outlet, phrasing, or language.\n"
+            f"- ONLY revisit a recently covered topic if there is a concrete, material NEW development (e.g., actual release launch, new ticket/tour dates, official investigation, cancellation, or major reversal). If so, start the headline with `{update_tag}` and focus ONLY on what is newly announced.\n"
+            "- QUALITY OVER COUNT: Prefer returning FEWER truly fresh, valuable stories rather than padding up to the target count with recycled press releases, clickbait, listicles, or promotional fluff.\n"
             "- Be strictly factual and grounded ONLY in the candidate items provided.\n"
             "- Always reference each story using its exact integer `source_index` from the candidate list."
         )
 
         lines: list[str] = [
             f"Corner: {corner.name}",
-            f"Target number of stories: up to {corner.max_items} (fewer if there are fewer distinct high-signal stories).",
+            f"Target number of stories: up to {corner.max_items} (return fewer if fewer genuinely NEW, high-signal stories exist).",
         ]
         if corner.focus_instructions:
             lines.append(f"Corner focus guidelines:\n{corner.focus_instructions}")
+
+        if recent_stories:
+            lines.append(
+                "\nALREADY COVERED IN RECENT EDITIONS (DO NOT REPEAT unless there is a material NEW development):"
+            )
+            for rec in recent_stories[:30]:
+                rec_date = rec.get("date", "")
+                rec_headline = rec.get("headline", "")
+                rec_summary = rec.get("summary", "")
+                brief = f" — {rec_summary}" if rec_summary else ""
+                lines.append(f"  - [{rec_date}] {rec_headline}{brief}")
 
         lines.append("\nCandidate items:")
         for idx, item in enumerate(candidates):
             meta_parts = [f"source={item.source_name}"]
             if item.priority:
                 meta_parts.append("PRIORITY_WATCHLIST")
+            if item.outlets_covering > 1:
+                meta_parts.append(f"outlets_covering={item.outlets_covering}")
             if item.score is not None:
                 meta_parts.append(f"score={item.score}")
             if item.published_at is not None:
@@ -182,6 +210,7 @@ class GeminiSummarizer(BaseSummarizer):
         corner: CornerConfig,
         items: list[NewsItem],
         language: str = "English",
+        recent_stories: list[dict[str, Any]] | None = None,
     ) -> CornerSummary:
         if not items:
             return CornerSummary(
@@ -198,7 +227,9 @@ class GeminiSummarizer(BaseSummarizer):
             )
 
         candidates = items[:MAX_CANDIDATE_ITEMS]
-        system_instruction, user_prompt = self._build_prompt(corner, candidates, language)
+        system_instruction, user_prompt = self._build_prompt(
+            corner, candidates, language, recent_stories=recent_stories
+        )
 
         last_error: Exception | None = None
         parsed: _CornerDigestSchema | None = None
@@ -209,9 +240,10 @@ class GeminiSummarizer(BaseSummarizer):
             for attempt in range(len(retry_delays) + 1):
                 try:
                     logger.info(
-                        "Summarizing corner [%s] (%d candidates) with model %s (attempt %d)",
+                        "Summarizing corner [%s] (%d candidates, %d recent memory items) with model %s (attempt %d)",
                         corner.id,
                         len(candidates),
+                        len(recent_stories or []),
                         model_name,
                         attempt + 1,
                     )
@@ -255,6 +287,19 @@ class GeminiSummarizer(BaseSummarizer):
                 continue
             used_indices.add(idx)
             src = candidates[idx]
+
+            # Collect all cluster duplicates + Gemini-identified merged duplicate URLs/titles
+            related_urls: list[str] = list(src.duplicate_urls)
+            related_titles: list[str] = [src.title, *src.duplicate_titles]
+            for rel_idx in entry.related_source_indices:
+                if 0 <= rel_idx < len(candidates) and rel_idx != idx:
+                    used_indices.add(rel_idx)
+                    rel_item = candidates[rel_idx]
+                    related_urls.append(rel_item.url)
+                    related_urls.extend(rel_item.duplicate_urls)
+                    related_titles.append(rel_item.title)
+                    related_titles.extend(rel_item.duplicate_titles)
+
             stories.append(
                 DigestStory(
                     headline=entry.headline.strip(),
@@ -263,6 +308,8 @@ class GeminiSummarizer(BaseSummarizer):
                     source_name=src.source_name,
                     url=src.url,
                     tags=[t.strip() for t in entry.tags if t.strip()][:3],
+                    related_urls=list(dict.fromkeys(u for u in related_urls if u and u != src.url)),
+                    related_titles=list(dict.fromkeys(t for t in related_titles if t)),
                 )
             )
             if len(stories) >= corner.max_items:

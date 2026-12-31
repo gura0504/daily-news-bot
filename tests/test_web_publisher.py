@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import json
 
 from news_bot.models import CornerSummary, DigestPayload, DigestStory
-from news_bot.web_publisher import publish_web_edition
+from news_bot.web_publisher import load_recent_covered_stories, publish_web_edition
 
 
 def _make_digest(day: int, corner_id: str, headline: str, language: str = "English") -> DigestPayload:
@@ -51,3 +51,8 @@ def test_publish_web_edition_merges_same_day_and_indexes_archive(tmp_path):
     assert latest["total_stories"] == 2
     assert index["latest_date"] == "2026-12-28"
     assert [e["date"] for e in index["editions"]] == ["2026-12-28", "2026-12-27"]
+
+    recent_global = load_recent_covered_stories(tmp_path, "global", lookback_days=5)
+    assert [r["headline"] for r in recent_global] == ["Day 28 Global", "Day 27 Headline"]
+    recent_tech = load_recent_covered_stories(tmp_path, "tech_ai", lookback_days=5)
+    assert [r["headline"] for r in recent_tech] == ["Day 28 Tech"]

@@ -19,6 +19,9 @@ class NewsItem:
     score: int | None = None
     comments_url: str | None = None
     priority: bool = False
+    outlets_covering: int = 1
+    duplicate_urls: list[str] = field(default_factory=list)
+    duplicate_titles: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
 
     @property
@@ -47,6 +50,8 @@ class DigestStory:
     source_name: str
     url: str
     tags: list[str] = field(default_factory=list)
+    related_urls: list[str] = field(default_factory=list)
+    related_titles: list[str] = field(default_factory=list)
 
 
 @dataclass

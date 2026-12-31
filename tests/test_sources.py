@@ -140,8 +140,14 @@ def test_priority_sources_sort_first():
             ),
         ],
     )
+    from datetime import datetime, timezone
+
     with httpx.Client() as client:
-        items = fetch_corner_items(corner, client)
+        items = fetch_corner_items(
+            corner,
+            client,
+            now=datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc),
+        )
 
     assert items[0].title == "OddRe: Releases First Album"
     assert items[0].priority is True
