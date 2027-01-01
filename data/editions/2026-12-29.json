@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-29",
+  "display_date": "Tuesday, December 29, 2026",
+  "display_time": "13:16 HKT",
+  "generated_at": "2026-12-29T05:16:42.951011+00:00",
+  "timezone": "Asia/Hong_Kong",
+  "total_stories": 16,
+  "corners": [
+    {
+      "id": "global",
+      "name": "全球重點新聞 (Global Big News)",
+      "emoji": "🌐",
+      "color": "#2563eb",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "今日全球焦點集中在美軍空襲古巴引發的國際譴責與局勢升溫，同時俄烏戰事外溢至北約成員國芬蘭、中東衝突再起，以及塞爾維亞政壇變天與新加坡起訴涉違規轉移 Nvidia 晶片的企業。",
+      "model_used": "gemini-4-hydrogen",
+      "fetched_count": 34,
+      "stories": [
+        {
+          "headline": "美軍空襲古巴船廠，川普警告「可能採取進一步行動」引發全球譴責",
+          "summary": "美國總統川普下令對古巴哈瓦那海軍造船廠發動空襲，稱旨在摧毀其無人機與飛彈計畫，並警告美國「可能採取徹底行動」，暗示不排除推翻古巴共產政府。此舉引發法國、墨西哥、巴西及澳洲等多國領袖強烈批評或反對。",
+          "why_it_matters": "美國在拉丁美洲採取單邊軍事行動並援引門羅主義，大幅升高西半球地緣政治風險與外交緊張。",
+          "source_name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+          "tags": [
+            "US",
+            "地緣政治",
+            "軍事"
+          ]
+        },
+        {
+          "headline": "普丁坦承俄羅斯飛彈「意外」飛入芬蘭領空，北約盟友聲援芬蘭",
+          "summary": "俄羅斯總統普丁承認一枚俄軍飛彈上週飛入芬蘭領空，並稱這是一起「非故意」事件；芬蘭總統則表示遭擊落的物體可能是俄軍巡弋飛彈。事件發生後，北約盟友紛紛表態支持芬蘭。",
+          "why_it_matters": "俄烏戰火再度外溢至北約前線國家領空，考驗北約集體防禦反應與歐洲安全局勢。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWWZoZ1pWZThpV09ZWmxxdTB0azBGdmd6dGJmdU16QldhVG0tcVJ4YTl3NVd2WnRwM05qTFQzdFFyTy1mYzA5ZjJXMmRmNXZsaTdWc1dKLWRnOGNYZnYzSGZvYlkyWFdRbmJkcTlpZTM5R05ORVVBcTk2QmdaQWRaaTN6VXhRZXE1cmdleTZXNXNyUQ?oc=5",
+          "tags": [
+            "安全",
+            "NATO",
+            "俄烏戰爭"
+          ]
+        },
+        {
+          "headline": "塞爾維亞政治大地震：學生運動支持的教授當選總統",
+          "summary": "塞爾維亞總統大選結果揭曉，由學生主導的運動所支持的教授 Radomir Saicic 宣告勝選，引發當地政壇劇變，該學生運動選後也將面臨路線與意識形態的考驗。",
+          "why_it_matters": "塞爾維亞政權更迭可能重塑巴爾幹半島的政治版圖與該國對歐盟及俄羅斯的對外關係。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUnJ3aXA2dDNyRWlUTHVlT1NYeGFRT3l6WGNNRFFRY2UxZUthR2dUbVRlS19ES2dXbFZKLVI0ZjVBenJyMk9iQ2RIeUZpNnNqWWhoQXc1VWd6YUdKdGlVTC12dlhMN2ZtNGRIeDZPSDM1QkNZTEtXMVNfTXJtbl9WVU5jZHAtNUhlMGVDUGg0NUtfcHIzT1J1VUlLemRwS3lrRWZla2lscnlJc2NhX0FsNExxSnDSAboBQVVfeXFMUDNhdVd3cXd0c1MyT2NRamlfa2MyY3BjSm5mOVRlYUdhNHBDaEZBZDNVY0hkeDh5QzFmSFRaX3ltZWJMOFNUTHZ4YTN5TG9oM2lrZTZTRENtc28xVGx0XzdYai1hRldfR2dyejhiWm45Qmo5Q3lnNzhsWnd6ckxpSlpQSjF3a2g4N0prYWdhOVJkN1NpbklqaFB6UGxSQjd1X0lUU05vekxsU2Zwc2NXUzdnam81ZjdWdXdR?oc=5",
+          "tags": [
+            "政治",
+            "選舉",
+            "歐洲"
+          ]
+        },
+        {
+          "headline": "以色列擊斃真主黨軍事指揮官，中東緊張局勢再度升溫",
+          "summary": "以色列發動空襲擊斃一名黎巴嫩真主黨軍事指揮官，這是以國新任總理艾森科特本月上任以來對真主黨最重大的打擊，引發外界對雙方重燃戰火的擔憂。",
+          "why_it_matters": "以黎邊境衝突升級恐破壞區域脆弱的穩定，進一步擴大中東軍事對峙風險。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMXpXLVpOQjhnQlBjdlFRdHNSQ0xfeGV0RkRwVER5c1NSS3hzYWZ1RHFtYmV6Q1ZpTkhxUU4zRTg4aVcwSXd6X1NVTnpUanJBYUFFWUZLaXlpY3ZMZ2NFX1FWMDNMWHJCZzk5VldNYjhENjF0cnNBYXpEeVAxNEJldGw5Wi1Ya1FnMEpLN09CYjRNZDVCUHN1MEtPelNiVS03ckhhZHM3OUJwVFp2ZURFaEVvXzk?oc=5",
+          "tags": [
+            "中東",
+            "軍事",
+            "安全"
+          ]
+        },
+        {
+          "headline": "新加坡率先出手，就 Nvidia 晶片走私案起訴 Megaspeed",
+          "summary": "新加坡成為全球首個針對 Nvidia 晶片走私醜聞提出刑事起訴的國家，涉案企業 Megaspeed 因涉嫌非法轉移高階晶片而面臨法律指控。",
+          "why_it_matters": "顯示美國盟友正加強執法力度，嚴格防堵先進 AI 晶片透過第三地規避出口管制。",
+          "source_name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "AI",
+            "貿易",
+            "科技"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "Tech, AI & Software Engineering",
+      "emoji": "🤖",
+      "color": "#7c3aed",
+      "language": "English",
+      "tldr": "Today's top tech updates feature serious open-source ecosystem challenges, security incidents in core developer infrastructure, and controversy surrounding AI platform practices.",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 33,
+      "stories": [
+        {
+          "headline": "Anthropic Faces Developer Backlash Over Account Bans and Desktop App Privacy",
+          "summary": "Community controversy has erupted around Anthropic following accusations of banning researcher accounts and running undocumented background checks via its desktop application. Discussions across developer channels highlight growing concerns regarding platform trust and user data privacy.",
+          "why_it_matters": "Aggressive account enforcement and hidden telemetry in desktop tools risk alienating developer communities reliant on AI API infrastructure.",
+          "source_name": "Hacker News",
+          "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+          "tags": [
+            "AI",
+            "Privacy",
+            "Security"
+          ]
+        },
+        {
+          "headline": "Linux Man-Pages Maintenance Halts Due to Lack of Funding",
+          "summary": "The core Linux man-pages project has ceased active maintenance citing a critical lack of financial support and resources. The step leaves a fundamental component of Linux documentation without dedicated stewardship.",
+          "why_it_matters": "Underfunding core open-source infrastructure threatens long-term documentation quality and developer onboarding across the Linux ecosystem.",
+          "source_name": "Lobsters",
+          "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x%40devuan/",
+          "tags": [
+            "Linux",
+            "Open Source",
+            "DevOps"
+          ]
+        },
+        {
+          "headline": "Ansible Official Galaxy Registry Suffers Major Security Breach",
+          "summary": "A significant breach has affected Ansible's official registry, raising concerns over potential supply chain vulnerabilities in published roles and collections. Maintainers and infrastructure teams are actively evaluating the fallout.",
+          "why_it_matters": "Breaches in centralized package and automation registries present high-severity software supply chain risks for enterprise deployments.",
+          "source_name": "Hacker News",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise",
+          "tags": [
+            "Security",
+            "DevOps",
+            "Open Source"
+          ]
+        },
+        {
+          "headline": "OpenSSH 10.7 Released with Core Security and Usability Updates",
+          "summary": "OpenSSH 10.7 has officially been released, introducing bug fixes, performance improvements, and key feature updates for secure remote access.",
+          "why_it_matters": "Keeping OpenSSH installations updated is critical for maintaining robust boundary security across servers and cloud workloads.",
+          "source_name": "Hacker News",
+          "url": "https://www.openssh.org/releasenotes.html",
+          "tags": [
+            "Security",
+            "Networking",
+            "Release"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "日本音樂精選 (Japan Music)",
+      "emoji": "🎵",
+      "color": "#ec4899",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "本日日本音樂圈重點包含 Ado、ヨルシカ 與 CLAN QUEEN 等最優先藝人的新作發行與演唱會動態，同時涵蓋 Mrs. GREEN APPLE 現場作品發表及 fhána 宣佈活動休止等重磅情報。",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 65,
+      "stories": [
+        {
+          "headline": "Ado 新曲「ありがとう青春」由 HoneyWorks 打造 獲選戀愛節目主題曲",
+          "summary": "Ado 發表由 HoneyWorks 填詞作曲的新歌「ありがとう青春」，該曲確定作為 ABEMA 戀愛實境秀《今日、好きになりました。卒業編2027 in シドニー》的主題曲。此外，Ado 近期亦驚喜公開翻唱 EGO-WRAPPIN’ 名曲「くちばしにチェリー」的 MV。",
+          "why_it_matters": "展現 Ado 跨足合作曲與翻唱領域的多元音樂實力及高人氣話題度。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fcHNjRzBKTnAtZ3JUUExUYkVvOUF6cC0zYW45YkF6MEQ0NFA1ajRGelBsOF9ldUJieWhNOURFSUFNV1ZjUEdXWTc2Uk0yeU81V0RjemluN2NsZ9IBX0FVX3lxTE43RldFWV9FSUxoLTV2WHg2TnR6Uk9iZnVCbDJlQVNBMVZta2l6bDFXWW80TF94TWdCdGhHMGhQalBMd0hIYkN1U25yRU1OUmR1NDhaY1I0NV9mUzNEanFB?oc=5",
+          "tags": [
+            "Ado",
+            "HoneyWorks",
+            "Release"
+          ]
+        },
+        {
+          "headline": "CLAN QUEEN 釋出動畫合作 MV 並宣佈將登上橫濱體育館辦單獨公演",
+          "summary": "CLAN QUEEN 新曲「WARNING!!」公開與電視動畫《PSYREN -サイレン-》合作的 MV。團體同時宣佈將舉辦首次 Livehouse 巡演，並預計在橫濱體育館舉行單獨演唱會。",
+          "why_it_matters": "象徵 CLAN QUEEN 的音樂事業邁向大型體育館規模的新里程碑。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE85S1FicElRd3NCVTBpbG5zUVpFcWdzRnNvRTNqaHhTa0hPcnVtM2tVQ1dYT08tT0RMeWtqUnQtajUtcUZzWUxCX201cmthdjcyZHlGdzk4cUZxOXdsSkpNM3hFWTVfd3BOdWZPNVZ5MzBHekQwYlVHVHpwMjluYUE?oc=5",
+          "tags": [
+            "CLAN QUEEN",
+            "Anime",
+            "MV"
+          ]
+        },
+        {
+          "headline": "ヨルシカ 於 YouTube 全篇免費公開《ヨルシカLIVE「盗作」》演唱會影像",
+          "summary": "ヨルシカ 將過去發行的演唱會影像作品《ヨルシカLIVE「盗作」》全編上架至官方 YouTube 頻道供歌迷免費觀看。",
+          "why_it_matters": "讓全球歌迷得以完整重溫ヨルシカ概念極致的經典現場演出風格。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA5VzBEeV9qT2FYOHJZczJmbkFoOEducVNXSlJXOVo2YlBucXRRMGpRdGF3bkQtdk81RGYwTW95Vm95OWJNaTk0R1k5Qm1rNnJOMFF2QzlrZWxTVEFEYzJKMlhhd3g?oc=5",
+          "tags": [
+            "ヨルシカ",
+            "Live",
+            "Release"
+          ]
+        },
+        {
+          "headline": "ずっと真夜中でいいのに。確定舉辦跨年直播與粉絲一同迎新年",
+          "summary": "樂團「ずっと真夜中でいいのに。」（ZUTOMAYO）宣佈將在除夕夜進行跨年現場直播（年越し生配信），與歌迷一同度過倒數時刻。",
+          "why_it_matters": "為樂迷提供跨年夜互動的線上現場體驗與獨家節目。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9VbjUtQlVnaS01dkhBdEtsUjdQeW8yQm1WdnM2VEJhdW8tRVcyeDN2dlNpbWtQaWFiNDI0X3BMazctUkNUOE5JQnluejZ0azItWWpIYlB3dVktWkhRdEVj?oc=5",
+          "tags": [
+            "ZUTOMAYO",
+            "Live"
+          ]
+        },
+        {
+          "headline": "OddRe: 發行首張同名專輯 並公開全曲試聽預告片與新曲 radio 首播",
+          "summary": "OddRe: 釋出首張專輯《OddRe:》的全曲預告影片，專輯收錄曲「O.D.D.」亦於 FM802 廣播節目中首次公開播放。唱片行 TOWER RECORDS 亦同步推出特別刊物慶祝發行。",
+          "why_it_matters": "宣告這支備受矚目的新人團體正式推出首張完整專輯作品。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBDMDNjcjJkNGFDck5aMUlyZ19UeTNpTFpvUlB5SlFudXBYNHNnQmhlU3NHS2JIVkdfZm0tTm94Q1JGbG9rUWpWU1lZamZVblRUR0l6NHN5a3YxMmdROHJ3YnpoZURjR24tRGh5eWpn?oc=5",
+          "tags": [
+            "OddRe:",
+            "Release",
+            "J-Rock"
+          ]
+        },
+        {
+          "headline": "曾演唱多部人氣動畫主題曲樂團 fhána 宣佈活動休止 2027年舉辦最終演唱會",
+          "summary": "創作多首經典動畫歌曲的樂團 fhána 宣佈將休止音樂活動，並預計於 2027 年 4 月舉辦活動休止前的最後一場演唱會。",
+          "why_it_matters": "動畫音樂圈重大震撼彈，標誌著該樂團一個時代階段的暫時落幕。",
+          "source_name": "日本藝人香港/亞巡消息",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGZ0dyWlNsRUZ6WmVkWER1cjVham1lNEliZzlqUEpHSEd0T3pFSF8xRHpYNGRQQUdOVzlTdmNmMklSZENpUEFHc0djUGJ1ZHlfbm5EZ2o1aHBRV1Rxa2c?oc=5",
+          "tags": [
+            "fhána",
+            "Anime",
+            "J-Pop"
+          ]
+        },
+        {
+          "headline": "Mrs. GREEN APPLE 將推出體育館巡演影像作品 並公開「lulu.」現場影片",
+          "summary": "Mrs. GREEN APPLE 宣佈於 2027 年 5 月 12 日發行 Blu-ray/DVD《ゼンジン未到とイ／ミュータブル〜間奏編〜》，記錄其動員 39 万人的體育館巡演。官方同時公開大森元貴獲日本唱片大賞作曲賞的歌曲「lulu.」現場影像。",
+          "why_it_matters": "完整記錄團體寫下國立競技場連續四天公演紀錄的歷史性巡演。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1112964",
+          "tags": [
+            "Mrs. GREEN APPLE",
+            "Release",
+            "Live"
+          ]
+        }
+      ]
+    }
+  ]
+}

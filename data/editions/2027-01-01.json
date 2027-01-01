@@ -1,0 +1,214 @@
+{
+  "date": "2027-01-01",
+  "display_date": "Friday, January 01, 2027",
+  "display_time": "07:57 HKT",
+  "generated_at": "2026-12-31T23:57:11.096218+00:00",
+  "timezone": "Asia/Hong_Kong",
+  "total_stories": 14,
+  "corners": [
+    {
+      "id": "global",
+      "name": "全球重點新聞 (Global Big News)",
+      "emoji": "🌐",
+      "color": "#2563eb",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "跨年之際全球地緣政治與貿易局勢持續緊張，川普宣佈大幅調升對加拿大汽車關稅，中東安全警訊引致原油價格暴漲，同時印度克什米爾地區發生嚴重雪崩災難。",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 33,
+      "stories": [
+        {
+          "headline": "美加貿易戰再起 川普重拳將加拿大汽車及零組件關稅調升至 35%",
+          "summary": "白宮宣佈美國總統川普已正式將對加拿大乘用車及汽車零組件的關稅從原本的 25% 調升至 35%，再次燃起美加兩國間的貿易摩擦。儘管此舉尚未達到川普先前威脅的「關稅翻倍」，但已對北美汽車供應鏈造成實質衝擊。",
+          "why_it_matters": "北美自由貿易框架再遭重創，全球汽車產業供應鏈與跨國投資將面臨更嚴峻的不確定性。",
+          "source_name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+          "tags": [
+            "經濟",
+            "美加貿易",
+            "關稅"
+          ]
+        },
+        {
+          "headline": "中東局勢再臨爆發邊緣 伊朗警告已「裝彈就緒」國際油價暴漲逾 6%",
+          "summary": "在有報導指出川普政府正密商重啟對中東重大軍事行動後，伊朗軍方發表強烈聲明警告已「裝彈就緒」隨時準備報復。地緣政治風險劇增引發能源市場恐慌，國際原油價格單日大幅上漲超過 6%。",
+          "why_it_matters": "美伊衝突若擴大，將嚴重威脅波斯灣能源運輸安全並加劇全球通膨壓力。",
+          "source_name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "地緣政治",
+            "中東局勢",
+            "原油價格"
+          ]
+        },
+        {
+          "headline": "印度克什米爾暴雪引發大規模雪崩 掩埋偏遠村落致至少 65 人死亡",
+          "summary": "印控克什米爾喜馬拉雅山區在遭遇數十年來最嚴重暴雪後爆發特大雪崩，直衝並掩埋一處偏遠村莊。印度官方證實目前已造成至少 65 人死亡、數十人失蹤，搜救行動正克服惡劣天候持續進行中。",
+          "why_it_matters": "極端氣候引發的強降雪災情重創高海拔偏遠地區，搜救與救援物資運輸面臨巨大考驗。",
+          "source_name": "NPR World",
+          "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+          "tags": [
+            "極端氣候",
+            "自然災害",
+            "印度"
+          ]
+        },
+        {
+          "headline": "川普簽署新法案 正式禁止中國製造汽車進入美國市場",
+          "summary": "美國總統川普簽署最新法案，全面禁止中國產汽車進入美國市場。華府官方表示，此項數十年來最重大的汽車產業政策主要出於維護國家安全及保護本土就業機會的考量。",
+          "why_it_matters": "美中科技與貿易脫鉤延伸至新能源及傳統汽車領域，將進一步重塑全球汽車貿易格局。",
+          "source_name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "美中關係",
+            "貿易",
+            "汽車產業"
+          ]
+        },
+        {
+          "headline": "烏克蘭政壇人事震盪 澤倫斯基突免除前總司令扎盧日內駐英大使職務",
+          "summary": "烏克蘭總統澤倫斯基突發頒布命令，免除前武裝部隊總司令瓦列里·扎盧日內（Valeriy Zaluzhnyi）擔任的駐英國大使及駐國際海事組織代表職務。扎盧日內此前在烏克蘭軍界與政壇均擁有極高聲望，此舉引發外界對基輔內部政治競爭的關注。",
+          "why_it_matters": "烏克蘭核心高層的人事變動反映出戰時內部政治張力，可能影響未來的軍政戰略佈局。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSTNuQmZDUzRacjNlZEdZUkF5TEFGX3pkZVZVV2x0SjNXVktmTUYtWDZqaFFlX1NUZjRfQ3NHcFprcXl2WEFIQzNGRTZXMVhibk9IZXFmZG82Wnlmc2dGYVU3UkNNdTBwTkpnWld5SFFTZVBGMmlELTd0bkxacy1lbDZQVDNieTB5bEVOVjY4a0ZyckhMeUMzYzByb0xQZEh6OW1kSER5UDBVR19KUV8waUpfTjNub2M?oc=5",
+          "tags": [
+            "烏克蘭",
+            "政治",
+            "地緣政治"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "Tech, AI & Software Engineering",
+      "emoji": "🤖",
+      "color": "#7c3aed",
+      "language": "English",
+      "tldr": "Major tech developments feature the rollout of Grok 5 alongside open-weight model releases, concerns over AI data handling and telemetry privacy, and innovative WebAssembly tooling like unkernel.",
+      "model_used": "gemini-3.5-flash-lite",
+      "fetched_count": 36,
+      "stories": [
+        {
+          "headline": "SpaceX Super Intelligence Announces Grok 5 and River-1-Base Model",
+          "summary": "SpaceX Super Intelligence has announced Grok 5, claiming strong performance on internal engineering benchmarks, alongside the release of the 2.66-trillion-parameter open-weight model River-1-Base.",
+          "why_it_matters": "The release of massive frontier models and open-weight architectures shifts the competitive landscape for enterprise and specialized AI capabilities.",
+          "source_name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "tags": [
+            "AI",
+            "Open Source",
+            "Releases"
+          ]
+        },
+        {
+          "headline": "Privacy Scrutiny Falls on Claude and ChatGPT Desktop Applications",
+          "summary": "Recent findings reveal that Claude Desktop sent plaintext chat titles to a third-party tracker via a cloaked subdomain, while ChatGPT desktop utilities faced similar scrutiny regarding local code handling.",
+          "why_it_matters": "These telemetry and data handling practices raise critical security and privacy concerns for developers using AI desktop environments.",
+          "source_name": "Hacker News",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+          "tags": [
+            "Security",
+            "Privacy",
+            "AI"
+          ]
+        },
+        {
+          "headline": "Unkernel Project Compiles a Real Linux Kernel to WebAssembly",
+          "summary": "Created by open-source maintainer Pooya Parsa, unkernel offers a lightweight and fast mechanism to run a real Linux kernel compiled to WebAssembly by streamlining syscall handling.",
+          "why_it_matters": "It provides a more efficient alternative to full-system emulation for running Linux environments inside WebAssembly.",
+          "source_name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+          "tags": [
+            "Software Engineering",
+            "WebAssembly",
+            "Linux"
+          ]
+        },
+        {
+          "headline": "GNU Project Maintains Strict Legal Stance Against LLM-Generated Code",
+          "summary": "Discussions within the GNU project reiterate strict policy guidelines advising developers against installing LLM-generated code into official GNU packages due to unresolved legal and provenance issues.",
+          "why_it_matters": "It highlights growing friction and legal caution within foundational open-source ecosystems regarding AI-generated code contributions.",
+          "source_name": "Lobsters",
+          "url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+          "tags": [
+            "Software Engineering",
+            "Open Source",
+            "AI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "日本音樂精選 (Japan Music)",
+      "emoji": "🎵",
+      "color": "#ec4899",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "日本音樂圈迎來跨年之際的新作與演出動態，包括ずっと真夜中でいいのに。宣佈平城京演唱會BD化、CLAN QUEEN釋出新曲MV，以及多組重量級音樂人公開新年企劃與巡演情報。",
+      "model_used": "gemini-3.5-flash-lite",
+      "fetched_count": 35,
+      "stories": [
+        {
+          "headline": "ずっと真夜中でいいのに。平城京演唱會宣佈發行BD，特別版收錄亞洲巡迴影像",
+          "summary": "ずっと真夜中でいいのに。（ZUTOMAYO）宣佈將奈良平城京的戶外演唱會影像發行Blu-ray，並同步推出包含亞洲巡迴精華的特別完全盤，同時宣佈Hulu疑似直播計畫。",
+          "why_it_matters": "樂迷能透過實體影像與串流完整重溫平城京的震撼演出與海外巡演精華。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBaektXLWtsVUVZaGtma2djcU0xeWxVU3FGRTMxZWMzZzg4ZnEzOVE3ZGZUVTRCcmJyYkpLT3E0ZU1HbFdCcEVkeEV5YmE?oc=5",
+          "tags": [
+            "ずっと真夜中でいいのに。",
+            "Release",
+            "Blu-ray"
+          ]
+        },
+        {
+          "headline": "CLAN QUEEN 釋出新曲「神様々」MV，貝斯手マイ親任導演",
+          "summary": "新生代樂團 CLAN QUEEN 公開新曲「神様々」的官方音樂錄影帶，此次MV特別由團內貝斯手マイ親自擔任導演。",
+          "why_it_matters": "展現了樂團成員在音樂創作之外的多才多藝與獨特視覺美學。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1oSGZHTjZhU2p3MURRQXRPUnlfMkk2SnV2dXhXZlR4RVNZcTBzNl9tU056SmRMZGZmVkdkSkc4MFI2UzNiZFBjUUtHdw?oc=5",
+          "tags": [
+            "CLAN QUEEN",
+            "MV",
+            "Release"
+          ]
+        },
+        {
+          "headline": "安全地帯宣佈將展開出道45週年全國亞廳巡迴，為集大成「最終巡演」",
+          "summary": "安全地帯宣佈將於2027年8月起舉辦出道45週年紀念全國亞廳巡迴《安全地帯 45th ANNIVERSARY LAST TOUR》，預計巡迴全台14處共28場演出。",
+          "why_it_matters": "標誌著走過45年輝煌歷史的傳奇樂團將進行集大成的最終大型巡演。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1011649",
+          "tags": [
+            "安全地帯",
+            "Live",
+            "Tour"
+          ]
+        },
+        {
+          "headline": "Vaundy 元旦首度登台《THE FIRST TAKE》，深情獻唱人氣曲「しわあわせ」",
+          "summary": "多元音樂人 Vaundy 首次登上 YouTube 熱門音樂頻道《THE FIRST TAKE》，於元日公開累積串流破億的人氣歌曲「しわあわせ」的一鏡到底演出。",
+          "why_it_matters": "展現了Vaundy極具感染力的現場演唱實力與深厚的音樂張力。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113245",
+          "tags": [
+            "Vaundy",
+            "THE FIRST TAKE",
+            "Performance"
+          ]
+        },
+        {
+          "headline": "SiM 攜最新專輯展開相隔14年的全日本47都道府縣巡迴演唱會",
+          "summary": "搖滾樂團 SiM 宣佈將攜最新專輯《HOOMAN AFTER ALL》展開睽違14年的大規模全日本47都道府縣巡迴演唱會。",
+          "why_it_matters": "讓全日本各地的樂迷都有機會親身體驗SiM強烈震撼的現場搖滾能量。",
+          "source_name": "音楽ナタリー",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBsQTFCb1FOM2dqU2RuX2lBTTF5cllsTk9SaGRvNEUtenBVWWYxb3NqMEdnaXd4MXVadm4xQWlmMVE0N19ySEFrZF9paE8?oc=5",
+          "tags": [
+            "SiM",
+            "Tour",
+            "Rock"
+          ]
+        }
+      ]
+    }
+  ]
+}

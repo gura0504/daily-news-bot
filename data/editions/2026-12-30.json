@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-30",
+  "display_date": "Wednesday, December 30, 2026",
+  "display_time": "21:44 HKT",
+  "generated_at": "2026-12-30T13:44:33.049120+00:00",
+  "timezone": "Asia/Hong_Kong",
+  "total_stories": 17,
+  "corners": [
+    {
+      "id": "global",
+      "name": "全球重點新聞 (Global Big News)",
+      "emoji": "🌐",
+      "color": "#2563eb",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "美國空襲古巴引發聯合國、教宗與多國批評，特朗普及拉美盟友則誓言消除共產主義；烏俄兩國在新年停火前夕互相發動大規模襲擊，地緣政治緊張情勢持續升溫。",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 36,
+      "stories": [
+        {
+          "headline": "美空襲古巴軍港引發國際譴責 特朗普拉美峰會誓言打造「自由古巴」",
+          "summary": "美軍空襲古巴哈瓦那造船廠後，教宗良十四世、聯合國及德國等多國相次表達嚴正關切並警告此舉違反國際法。然而，美國總統特朗普在拉美盟友峰會上強硬辯護，聲稱將徹底驅逐西半球的共產主義。",
+          "why_it_matters": "美古關係急劇惡化至幾十年來新低，重塑美洲地緣政治格局並擴大美國與國際社會的立場分歧。",
+          "source_name": "NPR World",
+          "url": "https://www.npr.org/2026/12/30/nx-s1-6096041/trump-cuba-meeting-latin-american-allies",
+          "tags": [
+            "Geopolitics",
+            "US",
+            "Cuba"
+          ]
+        },
+        {
+          "headline": "烏俄兩國在新年短暫停火及換囚前夕爆發大規模導彈與無人機空襲",
+          "summary": "在原定實施新年短暫停火與大規模交換戰俘的前幾小時，俄羅斯對基輔等烏克蘭多個城市發動大規模導彈與無人機攻擊，造成部分地區電力與供水中斷；烏克蘭亦對俄方目標進行致命打擊。",
+          "why_it_matters": "突顯停火協議極度脆弱，雙方在和平談判與外交努力前夕仍持續加劇軍事威嚇。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd3pBR2tGYmVvQURvMDlzak5qVTJjU3NRdmhUY2NYeFpHQUZxMGJIYlFhSE9KaGFXbmdjUGNnLTR4REJya3Z6UGcyQW5qR1ljUjlJalhoTzhwNWIyNDlQV0xPWEJpZHpOT3B1cTBES1BpbnAzNXVmUmVmbkwwY2ktZEZRTFd5Vm1naC1Nc05RZ0Ricml0Ul9ZVGZjN1JiUlg5aWJJdWd3am94SWdkYnliSXNRZzZHTnIyQ3Fv?oc=5",
+          "tags": [
+            "Russia",
+            "Ukraine",
+            "Conflict"
+          ]
+        },
+        {
+          "headline": "Google 證實聖誕節期間遭遇駭客入侵 最先進 AI 程式碼遭竊",
+          "summary": "Google 證實其最先進的 AI 系統程式碼在聖誕節期間的網路攻擊中遭到竊取。此事件屬於近期針對先進 AI 系統的一連串重大資安威脅之一。",
+          "why_it_matters": "核心 AI 技術外洩加劇了全球科技巨頭的資安風險，並提升對核心模型安全防禦的關注度。",
+          "source_name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "AI",
+            "Cybersecurity",
+            "Tech"
+          ]
+        },
+        {
+          "headline": "中國即將完成南海爭議島礁軍用跑道 擴大對戰略水道掌控能力",
+          "summary": "最新衛星影像顯示，中國預計於 2027 年完成在南海爭議水域羚羊礁（Antelope Reef）長達兩英里的軍用跑道建造工程，進一步鞏固其在該區域的軍事威懾力。",
+          "why_it_matters": "該設施將強化北京對東南亞及關鍵戰略航道的投射能力，加劇南海周邊國家的緊張局勢。",
+          "source_name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea",
+          "tags": [
+            "China",
+            "South China Sea",
+            "Defense"
+          ]
+        },
+        {
+          "headline": "杜拜航空副機長企圖劫機與謀殺 遭阿聯酋當局依法起訴",
+          "summary": "阿拉伯聯合大公國（UAE）起訴杜拜航空（flydubai）一名副機長，指控其企圖以斧頭襲擊機長並實施類似 9/11 事件的自殺式劫機計畫。檢方亦透露該副機長曾錄製讚揚基地組織的影片。",
+          "why_it_matters": "凸顯商業航空安全仍面臨嚴峻的內部人員威脅與恐怖主義風險。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWTA5bFotUFoxVXBWeWxyUjd2ajRONVQxRmI2Vnp6bkwzQzB1MHNkVzVDd3ZmN1RhMmhIaFB0V1piUzc3X1M4Y3hTTnFMRzlnM3VLT3hEdzhJVElqdS1ORFpkWXRpeFNjS2dYMExCWmU2M3F2ZzhkTjY4WHd5bTdTZ2lfYzVhd0JudHgtenh6ZlUtckI4dFZYSElPa1ZOMmRmWFl5LUF4YnJtczNyN29YRWFiMFTSAboBQVVfeXFMUDE2clEzUFZ5MGpJQnNDQkUzclJaOXFoX1d2RmxIdXo1UmR3VTZPazZSSWh5a1hsNzJzYVRVMmZGek5HcTZUZ0RNbEduZG81ZEVyUUJ6dmpIZzdFYUlKd2xaa0E0YlM1bEd6WkkzUjVXd0sxZVBzSW90T1M0VHVNLTktck5CMGZvYVdoUXdKbmRucmFxa2hVcFVyREZMT1V1TFJuV1NlRW4tS21GVUQwS0twV1VkaEdkQWRB?oc=5",
+          "tags": [
+            "Aviation",
+            "Security",
+            "Terrorism"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "Tech, AI & Software Engineering",
+      "emoji": "🤖",
+      "color": "#7c3aed",
+      "language": "English",
+      "tldr": "Major developments this morning focus on a critical 26-year-old glibc security flaw, potential unauthorized exfiltration of AI model weights at Google, and financial headwinds facing Nvidia-backed compute providers.",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 39,
+      "stories": [
+        {
+          "headline": "Critical 26-Year-Old glibc Vulnerability Allows Passwordless Root Access",
+          "summary": "A 26-year-old vulnerability discovered in GNU C Library (glibc) allows unauthorized users to gain root-level privileges on Linux systems without requiring a password. Security researchers and developers are highlighting the severity of the flaw due to its presence in core system infrastructure for decades.",
+          "why_it_matters": "Systems relying on vulnerable glibc releases require immediate patching to prevent unauthorized privilege escalation.",
+          "source_name": "Hacker News",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "tags": [
+            "Security",
+            "Linux",
+            "Open Source"
+          ]
+        },
+        {
+          "headline": "Concerns Rise over Potential Exfiltration of Google AI Model Weights",
+          "summary": "Vague official announcements from Google regarding an unauthorized data exfiltration event from a testing environment have raised serious industry concerns. Experts note that if model weights were stolen, it would mark the first known high-profile exfiltration of proprietary model weights from a major AI lab.",
+          "why_it_matters": "A breach of proprietary model weights compromises core IP and highlights ongoing vulnerabilities in AI deployment environments.",
+          "source_name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+          "tags": [
+            "AI",
+            "Security",
+            "Google"
+          ]
+        },
+        {
+          "headline": "Nvidia-Backed 'Neocloud' Providers Face Uncertainty Ahead of 2027 Shift",
+          "summary": "Specialized compute providers such as CoreWeave, Lambda, and Nebius face potential turmoil as market dynamics shift. Despite heavy early investments from Nvidia, changing capital flows and pricing pressures threaten the long-term stability of specialized AI chip rental models.",
+          "why_it_matters": "Shifts in cloud infrastructure economics could directly alter hardware availability and pricing for AI development teams.",
+          "source_name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+          "tags": [
+            "AI",
+            "Hardware",
+            "Cloud Infrastructure"
+          ]
+        },
+        {
+          "headline": "Gleam Releases Version 1.20.0, Mandating SemVer Compliance",
+          "summary": "The Gleam programming language has released v1.20.0, introducing strict Semantic Versioning requirements and officially banning ZeroVer (0.x.x) versioning for published packages.",
+          "why_it_matters": "Enforcing SemVer across the ecosystem stabilizes package dependency management and improves ecosystem predictability.",
+          "source_name": "Lobsters",
+          "url": "https://gleam.run/news/banning-zerover-and-verifying-semver/",
+          "tags": [
+            "Programming Languages",
+            "Developer Tools",
+            "Release"
+          ]
+        },
+        {
+          "headline": "Leaked Remarks Reveal Divergence Between Public Statements and Internal AI Risk Assessments",
+          "summary": "Leaked audio from Meta's AI leadership reveals internal predictions of rapid capabilities growth that starkly contrast with the company's publicly polished messaging regarding AI safety and productivity expectations.",
+          "why_it_matters": "Discrepancies between public narrative and private risk strategy signal potential governance and regulatory scrutiny ahead.",
+          "source_name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+          "tags": [
+            "AI",
+            "Tech Policy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "日本音樂精選 (Japan Music)",
+      "emoji": "🎵",
+      "color": "#ec4899",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "今日日本音樂圈亮點聚焦於熱門藝人的新曲發行與演唱會影音計畫，包含 Ado 推出綜藝主題曲與體育場公演影音、ヨルシカ 免費公開演唱會全編影片，以及 CLAN QUEEN 動畫合作 MV 和大型巡演消息。",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 61,
+      "stories": [
+        {
+          "headline": "Ado 新曲「ありがとう青春」獲選為節目主題曲 體育場公演將躍上大銀幕",
+          "summary": "Ado 宣佈由 HoneyWorks 詞曲創作的新曲「ありがとう青春」成為 ABEMA 戀愛節目《今日、好きになりました。卒業編2027 in シドニー》的主題曲。此外，其日產體育場演唱會影音作品《Ado STADIUM LIVE 2026「Ao」》預計於 2027 年 2 月 24 日發售，並同步展開為期兩週的劇場限定上映。",
+          "why_it_matters": "歌迷不僅能搶先於社群平台聽到新曲音源，亦可在影院體驗大型體育場震撼的演出畫面與聲光效果。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1BTHdFbGdkSFFNNnNMSEFEWjFham1NVGFjRTJRSGVHekh5d3BHeGFVdnNEalZzNFA2eGtMY2ZvMVd5Nk5vNndmQmh2bGhpM0ZiLUJ1MGlHbmpXYTlwVGZz?oc=5",
+          "tags": [
+            "Ado",
+            "J-Pop",
+            "新曲"
+          ]
+        },
+        {
+          "headline": "ヨルシカ 影音作品《ヨルシカ LIVE「盗作」》本編於 YouTube 全覽公開",
+          "summary": "ヨルシカ 將其經典演唱會影音作品《ヨルシカ LIVE「盗作」》的全編內容上架至官方 YouTube 頻道，提供樂迷完整限時免費收看演唱會的機會。",
+          "why_it_matters": "樂迷能無門檻重溫 ヨルシカ 概念極強且獨具藝術風格的演出精華與視覺體驗。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9nRkd0U2lKaDhYdDVkMzhGbm9NanlaUHkwTG94WXNEcmF1bW1FQi1aQ04wTW9QNTNjQkxEdzMxUmYybk9BMTg1LXFWNVRXWGNIT1pfNUlWQkg2c2tqOFZiUWhXYw?oc=5",
+          "tags": [
+            "ヨルシカ",
+            "J-Pop",
+            "Live"
+          ]
+        },
+        {
+          "headline": "CLAN QUEEN 推出動畫《PSYREN》合作 MV 宣佈橫濱體育館單獨公演與巡演",
+          "summary": "CLAN QUEEN 釋出了 TV 動畫《PSYREN -サイレン-》片頭曲「WARNING!!」的動畫合作 MV，凝結動畫劇情精華。團體同時宣佈將舉辦橫濱體育館單獨公演以及首次場館巡迴演唱會（Hall Tour）。",
+          "why_it_matters": "結合強勢動畫宣傳與大型場館巡演，展現樂團人氣持續攀升的氣勢。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9uR3NDTW5Za2U5STEtODNWYnhEalhrUWNFR1Zibm12cHVDdGluekh2N1FQN0lPVVFuNjJvTTJyOW1fcWRNaEE1TkJtV1JERzhVU3BZZUNsS0NJSWdiN1pzamY3OV9PTkE?oc=5",
+          "tags": [
+            "CLAN QUEEN",
+            "J-Rock",
+            "MV"
+          ]
+        },
+        {
+          "headline": "OddRe: 釋出首張同名專輯全曲預告片 巡迴電台將搶先首播新曲",
+          "summary": "樂團 OddRe: 發佈了首張專輯《OddRe:》的全曲試聽預告片，並宣佈專輯收錄曲「O.D.D.」將於 2027 年 1 月 3 日在 FM802 電台節目《MUSIC FREAKS》中進行首播。",
+          "why_it_matters": "樂團首張專輯備受矚目，預告片的公開為即將發行的完整作品成功預熱。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5TamJqcjRMdDNjV1h2TUVOQjNBd2w5SEJvamdJeGpmUU9tNUlCN3JoeXhVNnpPTThodGtka2o5Ylp2anNURUxhMUxBZmc4ZXAyb3MxVWdLQnMxTjgyVXUxaV9R?oc=5",
+          "tags": [
+            "OddRe:",
+            "J-Rock",
+            "新專輯"
+          ]
+        },
+        {
+          "headline": "milet 第 4 張專輯《Made of Glass》宣佈將推出完全生產限定黑膠唱片",
+          "summary": "milet 宣佈將於 2027 年 3 月 24 日發行其第 4 張專輯《Made of Glass》的雙片裝黑膠唱片。搭配專輯名稱，實體採用透明感十足的 Clear 盤與重量盤規格，完整收錄全數 16 首歌曲。",
+          "why_it_matters": "為喜愛黑膠質感的歌迷提供了具備收藏與典藏價值的高音質實體選擇。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113085",
+          "tags": [
+            "milet",
+            "J-Pop",
+            "黑膠"
+          ]
+        },
+        {
+          "headline": "FOMARE 推出全新專輯《puzzle》1 月先行公開新曲「藍」與 Zepp 巡演",
+          "summary": "搖滾樂團 FOMARE 宣佈將於 2027 年 2 月 24 日推出第 4 張完整專輯《puzzle》，並將於 1 月 13 日先行數位上架描繪夥伴羈絆的新曲「藍」。專輯發行後，團體隨即於 2 月 26 日展開「FOMARE “Zepp tour 2027”」。",
+          "why_it_matters": "樂團睽違 3 年發行完整專輯並搭配全國 Zepp 巡演，將帶來全新的現場震撼。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113114",
+          "tags": [
+            "FOMARE",
+            "J-Rock",
+            "新專輯"
+          ]
+        },
+        {
+          "headline": "D’ESPAIRSRAY 宣佈睽違 17 年日本全國巡演與新音源發行計畫",
+          "summary": "繼 Latin America 與全數完售的歐洲巡演後，D’ESPAIRSRAY 宣佈展開世界巡迴日本站「D’ESPAIRSRAY WORLD TOUR 2027 “REVENANT”」，於 4 月至 6 月間進行 15 場公演，同時預告發行繼單曲「RAPTURE」後的新音源。",
+          "why_it_matters": "時隔 17 年的日本巡演與全新新作，為樂迷帶來重大的回歸驚喜。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1112830",
+          "tags": [
+            "D’ESPAIRSRAY",
+            "J-Rock",
+            "巡演"
+          ]
+        }
+      ]
+    }
+  ]
+}

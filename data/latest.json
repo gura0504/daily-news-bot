@@ -1,0 +1,199 @@
+{
+  "date": "2027-01-02",
+  "display_date": "Saturday, January 02, 2027",
+  "display_time": "07:56 HKT",
+  "generated_at": "2027-01-01T23:56:51.382798+00:00",
+  "timezone": "Asia/Hong_Kong",
+  "total_stories": 13,
+  "corners": [
+    {
+      "id": "global",
+      "name": "全球重點新聞 (Global Big News)",
+      "emoji": "🌐",
+      "color": "#2563eb",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "跨年之際全球地緣政治緊張局勢急劇升溫，美以兩國對伊朗發動新一輪軍事打擊引發連鎖報復，剛果民主共和國則為控制伊波拉疫情與叛軍達成臨時人道停火協議。",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 33,
+      "stories": [
+        {
+          "headline": "中東局勢再升級 美國與以色列聯合空襲伊朗引爆雙方軍事打擊",
+          "summary": "美國與以色列於週五對伊朗境內目標發動了新一輪聯合軍事打擊，隨即引發伊朗方面的武裝報復。英國政府證實美軍本次行動並未授權使用英國軍事基地，而國際專家警告此輪對抗可能演變成長期僵局。",
+          "why_it_matters": "美以兩國直接對伊朗本土開火標誌著中東地緣衝突顯著擴大，將對全球原油供應與區域安全造成重大衝擊。",
+          "source_name": "NPR World",
+          "url": "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+          "tags": [
+            "Geopolitics",
+            "MiddleEast",
+            "Military"
+          ]
+        },
+        {
+          "headline": "剛果民主共和國政府與叛軍達成一個月人道停火 以利遏止伊波拉疫情",
+          "summary": "剛果民主共和國政府與東部主要叛軍組織簽署了為期一個月的人道主義停火協議。該國東部持續的武裝衝突嚴重阻礙了醫療團隊對致命伊波拉病毒爆發的控制與救援工作。",
+          "why_it_matters": "臨時停火將提供關鍵的時間窗口，讓國際衛生組織得以進入衝突熱區控制疫情蔓延。",
+          "source_name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+          "tags": [
+            "Health",
+            "Africa",
+            "Diplomacy"
+          ]
+        },
+        {
+          "headline": "沙烏地聯軍指控葉門胡塞武裝於紅海南部水域鋪設水雷",
+          "summary": "沙烏地阿拉伯領導的盟軍指控葉門胡塞武裝組織已開始在紅海南部及重要石油運輸咽喉水域佈放漂流水雷。此舉威脅到沙烏地轉移至紅海的石油出口生命線與國際航運安全。",
+          "why_it_matters": "海上航運要道安全惡化可能進一步推高全球物流成本與國際能源價格。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPc2laV3RrdUxkcExybGF0c2tKQ2dISUxyY1hrNVZqemhOcm1lUDdTUXVKeER3RFByY3ktVXNwcjh6azlZYUNLVlROQTl6N1E2MXFjdUtoZXh3WmFrN251UTZRQi1iWGhreFd5TnBTQm1HN0M5Q1dtdXUzbXFpOXczdXoxMVB2cjM0RVZYLWJqV3I0SExENjZyWGV5TEJsYmZpYndlaGJJSWNlR0VVeDh6cnIzZm5kYVlaemVrX0Q4aHI2eER5bkh3YU5oX1I?oc=5",
+          "tags": [
+            "RedSea",
+            "Trade",
+            "Security"
+          ]
+        },
+        {
+          "headline": "黎巴嫩跨年夜爆發真主黨支持者暴動 造成至少 24 名安全人員受傷",
+          "summary": "黎巴嫩首都貝魯特在跨年夜爆發極端抗議活動，真主黨支持者與政府安全部隊發生激烈衝突，造成至少 24 名軍警人員受傷。此事件加劇了黎巴嫩政府面臨清剿真主黨並維持國內和平的政治壓力。",
+          "why_it_matters": "黎巴嫩內部局勢動盪展現出國家體制的脆弱，並可能使以黎邊境與中東區域局勢更趨複雜。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNX0JDSlFxbnBQUGVZRS11NVBxdVl0V0t1X3hUOGFYN1lYQnd1ak8taVc0WlF1ZHU0NW93ZWFMUmhsUHhSVkZGcmtGcTZod2ZKc0JOeEhlQkhKa1Rua1V5cGs0Z19ZbzBEMWxpUnRieUJyZG9YcGxIX1JrV2FwRldkaVloU3d2VmVqeFRjZkxiUzM?oc=5",
+          "tags": [
+            "Lebanon",
+            "Protests",
+            "MiddleEast"
+          ]
+        },
+        {
+          "headline": "強烈風暴與龍捲風威脅襲擊洛杉磯 玫瑰盃足球賽百年來首次被迫延期",
+          "summary": "強烈冬季風暴在跨年之際席捲加州並引發洪水與龍捲風警報，導致著名的新年元旦「玫瑰盃」（Rose Bowl）美式足球賽事在其百餘年歷史中首次被迫延期舉辦。",
+          "why_it_matters": "極端天氣對加州造成大規模交通與公共安全癱瘓，亦顯示出氣候異常對重要基建與體育盛事的衝擊。",
+          "source_name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "ExtremeWeather",
+            "US",
+            "Disaster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "Tech, AI & Software Engineering",
+      "emoji": "🤖",
+      "color": "#7c3aed",
+      "language": "English",
+      "tldr": "Software development ecosystems see major updates with local DNS tooling and CPU pipeline exploration, while privacy controversies continue surrounding AI chat applications.",
+      "model_used": "gemini-3.5-flash-lite",
+      "fetched_count": 37,
+      "stories": [
+        {
+          "headline": "Localhost gains automatic subdomains support",
+          "summary": "Developers are discussing a new utility configuration allowing local development environments to automatically handle subdomains on localhost.",
+          "why_it_matters": "Simplifies local multi-tenant testing and web application development workflows.",
+          "source_name": "Hacker News",
+          "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+          "tags": [
+            "Developer Tools",
+            "Networking"
+          ]
+        },
+        {
+          "headline": "OoOpsie: Out-of-order pipeline simulator and interactive explorer",
+          "summary": "An interactive CPU pipeline simulator helps visualize how modern processors execute instructions out-of-order.",
+          "why_it_matters": "Provides a hands-on educational tool for understanding low-level hardware performance and CPU design.",
+          "source_name": "Hacker News",
+          "url": "https://ooopsie.dev/",
+          "tags": [
+            "Hardware",
+            "Developer Tools"
+          ]
+        },
+        {
+          "headline": "Anthropic admits unintentionally sending chat and location data to third party",
+          "summary": "Anthropic confirmed that Claude chat titles and location data were inadvertently sent to fraud prevention platform Sift for over two years.",
+          "why_it_matters": "Highlights ongoing data privacy vulnerabilities and telemetry tracking concerns in desktop AI applications.",
+          "source_name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "tags": [
+            "AI",
+            "Security",
+            "Privacy"
+          ]
+        },
+        {
+          "headline": "Qubes OS releases virtio-gpu technical preview",
+          "summary": "A technical preview for Qubes OS introduces virtio-gpu support, improving virtualization and graphics handling.",
+          "why_it_matters": "Enhances graphical performance and isolation capabilities within secure virtualized environments.",
+          "source_name": "Lobsters",
+          "url": "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790",
+          "tags": [
+            "Security",
+            "Operating Systems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "日本音樂精選 (Japan Music)",
+      "emoji": "🎵",
+      "color": "#ec4899",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "日本樂壇迎接2027年新氣象，多組人氣歌手與樂團如 Ado、Wienners、Kvi Baba 等紛紛釋出最新影音作品與巡演情報，為樂迷帶來豐富的新年音樂盛宴。",
+      "model_used": "gemini-3.5-flash-lite",
+      "fetched_count": 38,
+      "stories": [
+        {
+          "headline": "[追蹤更新] Ado 首次日產體育場公演《Ao》將發行藍光與DVD並展開限定劇場上映",
+          "summary": "歌手 Ado 宣布其自身最大規模的歷史性初次日產體育場演唱會《Ado STADIUM LIVE 2026「Ao」》將於 2 月 24 日發行 LIVE Blu-ray 與 DVD，並同步在全日本展開為期兩週的限定劇場上映。",
+          "why_it_matters": "樂迷不僅能透過實體影像重溫震撼演出，還能在大銀幕上體驗頂級的視聽饗宴。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdGlWZjRxUkU1aHBxVlpReGVhemNSU3BUT183OU95RV9SbjBhbEpFUzJITE1wWDM4eVVmbTNLS3ZQMC1XZk1oaTA1bXpQMkhENjNvUElBSFJzbGptVlJ3QXdIQ3Y1c2RsMGt5WXQwc3dHZV9rdnJwQTM4ZzJjQWxuLWhQUDIyOEpUNlU5eTZobmk?oc=5",
+          "tags": [
+            "Ado",
+            "Release",
+            "Live"
+          ]
+        },
+        {
+          "headline": "Wienners 迎來新主唱 YUURI 加入一週年，元旦發表新曲《來光》並公開 MV",
+          "summary": "搖滾樂團 Wienners 在新主唱 YUURI 加入滿一週年的元旦當天，正式數位發行全新喜慶單曲《來光》，並同步公開充滿奇幻色彩的官方音樂錄影帶。",
+          "why_it_matters": "象徵樂團全新編制滿週年的重要里程碑，並預告隨後將展開的《來光 TOUR 2027》全國巡演。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113252",
+          "tags": [
+            "Wienners",
+            "Release",
+            "J-Rock"
+          ]
+        },
+        {
+          "headline": "Kvi Baba 釋出 K アリーナ横浜公演安可曲《Stay With Me》現場實況影像",
+          "summary": "饒舌歌手 Kvi Baba 於 2027 年元旦公開其於去年 11 月在 K アリーナ横浜舉辦的盛大安可演唱會中，壓軸曲目《Stay With Me》的現場實況影像。",
+          "why_it_matters": "該場公演創下其個人ワンマン演出史上最大規模、吸引約兩萬人次熱情朝聖的紀錄。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113385",
+          "tags": [
+            "Kvi Baba",
+            "Hip-Hop",
+            "Live"
+          ]
+        },
+        {
+          "headline": "日本傳奇搖滾樂團 44MAGNUM 宣布睽違 12 年將推出全新單曲《Higher! Higher!》",
+          "summary": "迎接主流出道 44 週年，44MAGNUM 宣布將於 2 月 6 日發行睽違長達 12 年的全新創作單曲《Higher! Higher!》，展現寶刀未老的王牌搖滾音壓。",
+          "why_it_matters": "為樂團的紀念週年企劃揭開序幕，滿足搖滾樂迷多年的殷切期盼。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113313",
+          "tags": [
+            "44MAGNUM",
+            "Release",
+            "J-Rock"
+          ]
+        }
+      ]
+    }
+  ]
+}

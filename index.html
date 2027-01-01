@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Morning Brief — Daily News Edition</title>
+  <meta name="description" content="Curated daily briefing covering Global Big News (繁體中文) and Tech, AI & Software Engineering, plus expandable topic corners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <div class="masthead-meta">
+        <span id="edition-date-label" class="mono-meta">Loading edition…</span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span id="edition-updated-label" class="mono-meta"></span>
+      </div>
+
+      <div class="masthead-brand-row">
+        <div class="brand-lockup">
+          <h1 class="brand-title">The Morning Brief</h1>
+          <p class="brand-subtitle">每日焦點精選 · Curated Daily Intelligence</p>
+        </div>
+
+        <div class="masthead-controls" aria-label="Reading controls">
+          <label class="archive-picker" for="edition-select">
+            <span class="sr-only">Select edition date</span>
+            <select id="edition-select" aria-label="Select archive edition">
+              <option value="latest">Latest Edition</option>
+            </select>
+          </label>
+
+          <div class="control-group" role="group" aria-label="Font size">
+            <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+            <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+          </div>
+
+          <button id="theme-toggle" class="pill-btn" type="button" title="Switch reading theme (shortcut: t)">
+            <span id="theme-label">Paper</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="News corners">
+    <div class="section-nav-inner">
+      <div id="corner-tabs" class="corner-tabs" role="tablist"></div>
+
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search headlines, tags… ( / )"
+          autocomplete="off"
+          aria-label="Search stories"
+        />
+        <button id="search-clear" class="search-clear" type="button" hidden aria-label="Clear search">×</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-shell">
+    <main id="digest-main" class="reading-column" role="main" aria-live="polite">
+      <div id="loading-state" class="state-card">
+        <p class="state-title">Preparing today’s edition…</p>
+        <p class="state-sub">Fetching the latest curated briefing.</p>
+      </div>
+    </main>
+
+    <aside class="edition-rail" aria-label="Edition overview and archive">
+      <div class="rail-sticky">
+        <section class="rail-block" aria-labelledby="rail-progress-heading">
+          <h2 id="rail-progress-heading" class="rail-heading">Edition Progress</h2>
+          <div class="progress-stat">
+            <span id="read-counter" class="mono-stat">0 / 0 read</span>
+            <button id="toggle-hide-read" class="text-btn" type="button">Hide read</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="read-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <section class="rail-block" aria-labelledby="rail-contents-heading">
+          <h2 id="rail-contents-heading" class="rail-heading">In This Edition</h2>
+          <ul id="rail-toc" class="rail-list"></ul>
+        </section>
+
+        <section class="rail-block" aria-labelledby="rail-archive-heading">
+          <h2 id="rail-archive-heading" class="rail-heading">Recent Archive</h2>
+          <ul id="rail-archive" class="rail-list"></ul>
+        </section>
+
+        <section class="rail-block rail-shortcuts" aria-label="Keyboard shortcuts">
+          <h2 class="rail-heading">Shortcuts</h2>
+          <p class="shortcut-row"><kbd>/</kbd> Search &nbsp; <kbd>j</kbd>/<kbd>k</kbd> Next/Prev &nbsp; <kbd>t</kbd> Theme</p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>The Morning Brief — Updated automatically each morning.</p>
+      <p id="footer-meta" class="mono-meta"></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

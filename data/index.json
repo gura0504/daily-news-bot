@@ -1,0 +1,131 @@
+{
+  "updated_at": "2027-01-02T07:56:51.424471+08:00",
+  "latest_date": "2027-01-02",
+  "editions": [
+    {
+      "date": "2027-01-02",
+      "display_date": "Saturday, January 02, 2027",
+      "total_stories": 13,
+      "corners": [
+        {
+          "id": "global",
+          "name": "全球重點新聞 (Global Big News)",
+          "emoji": "🌐",
+          "count": 5
+        },
+        {
+          "id": "tech_ai",
+          "name": "Tech, AI & Software Engineering",
+          "emoji": "🤖",
+          "count": 4
+        },
+        {
+          "id": "music",
+          "name": "日本音樂精選 (Japan Music)",
+          "emoji": "🎵",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "display_date": "Friday, January 01, 2027",
+      "total_stories": 14,
+      "corners": [
+        {
+          "id": "global",
+          "name": "全球重點新聞 (Global Big News)",
+          "emoji": "🌐",
+          "count": 5
+        },
+        {
+          "id": "tech_ai",
+          "name": "Tech, AI & Software Engineering",
+          "emoji": "🤖",
+          "count": 4
+        },
+        {
+          "id": "music",
+          "name": "日本音樂精選 (Japan Music)",
+          "emoji": "🎵",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "display_date": "Thursday, December 31, 2026",
+      "total_stories": 17,
+      "corners": [
+        {
+          "id": "global",
+          "name": "全球重點新聞 (Global Big News)",
+          "emoji": "🌐",
+          "count": 5
+        },
+        {
+          "id": "tech_ai",
+          "name": "Tech, AI & Software Engineering",
+          "emoji": "🤖",
+          "count": 5
+        },
+        {
+          "id": "music",
+          "name": "日本音樂精選 (Japan Music)",
+          "emoji": "🎵",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "display_date": "Wednesday, December 30, 2026",
+      "total_stories": 17,
+      "corners": [
+        {
+          "id": "global",
+          "name": "全球重點新聞 (Global Big News)",
+          "emoji": "🌐",
+          "count": 5
+        },
+        {
+          "id": "tech_ai",
+          "name": "Tech, AI & Software Engineering",
+          "emoji": "🤖",
+          "count": 5
+        },
+        {
+          "id": "music",
+          "name": "日本音樂精選 (Japan Music)",
+          "emoji": "🎵",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "display_date": "Tuesday, December 29, 2026",
+      "total_stories": 16,
+      "corners": [
+        {
+          "id": "global",
+          "name": "全球重點新聞 (Global Big News)",
+          "emoji": "🌐",
+          "count": 5
+        },
+        {
+          "id": "tech_ai",
+          "name": "Tech, AI & Software Engineering",
+          "emoji": "🤖",
+          "count": 4
+        },
+        {
+          "id": "music",
+          "name": "日本音樂精選 (Japan Music)",
+          "emoji": "🎵",
+          "count": 7
+        }
+      ]
+    }
+  ]
+}

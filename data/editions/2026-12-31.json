@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-31",
+  "display_date": "Thursday, December 31, 2026",
+  "display_time": "07:56 HKT",
+  "generated_at": "2026-12-30T23:56:49.367917+00:00",
+  "timezone": "Asia/Hong_Kong",
+  "total_stories": 17,
+  "corners": [
+    {
+      "id": "global",
+      "name": "全球重點新聞 (Global Big News)",
+      "emoji": "🌐",
+      "color": "#2563eb",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "美國對古巴軍事基地空襲後引發全球高度關注與地緣政治連鎖反應，古巴誓言絕不屈服；同時，俄烏兩國在新年停火前夕展開大規模換囚，中東及非洲地區亦面臨安全警訊。",
+      "model_used": "gemini-3.6-flash",
+      "fetched_count": 36,
+      "stories": [
+        {
+          "headline": "美軍空襲哈瓦那後古巴誓言不屈服 特朗普宣稱與古巴展開對話",
+          "summary": "美軍空襲古巴軍事設施後，古巴總統迪亞斯-卡內爾強烈譴責並表示國家絕不屈服；特朗普則宣稱國務卿魯比歐已與古巴官員進行談判，並期望實現古巴自由。",
+          "why_it_matters": "美古關係緊張升級至數十年來新高，可能重塑拉美地緣政治與美國中東、亞洲戰略佈局。",
+          "source_name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
+          "tags": [
+            "Geopolitics",
+            "US",
+            "Cuba"
+          ]
+        },
+        {
+          "headline": "俄烏在新年48小時短暫停火前夕進行大規模換囚與相互襲擊",
+          "summary": "俄羅斯與烏克蘭在進入跨年48小時停火協議前，完成了數百名戰俘的交換，但雙方在前夜仍進行了致命的空襲與飛彈互炸。",
+          "why_it_matters": "儘管短暫停火提供人道喘息機會，但雙方戰術衝突仍未見實質降溫。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOczFNUTVINC01S2hhb0xOQ0pCNmJtRV95RFkwWFBMZklnaW4wLVFrY1lrc0s3dEVUVGQtX0VxOTdfWmVhUmZWeTlUcXpTS0ZMbzBoQWQxbWxZSHhXMGZad3dVbmRFQjdJY0JkT0NMWnVVTDhzeUtQemJuVUpaUVNvNlFOS09HNE5VT0FKVktrcWh5N0VXOWY3cVdB?oc=5",
+          "tags": [
+            "Russia Ukraine War",
+            "Geopolitics"
+          ]
+        },
+        {
+          "headline": "中東安全風險升級 美國駐波斯灣多國大使館發布武裝襲擊警訊",
+          "summary": "由於伊朗及胡塞武裝組織的威脅增加，美軍與伊朗在多地傳出報復性打擊，美國駐沙烏地阿拉伯、科威特及巴林大使館向公民發布緊急安全警報。",
+          "why_it_matters": "波斯灣地區緊張局勢加劇，威脅全球航運安全與能源市場穩定。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGtoN0FqdXdfaFRCRnQ0ZGxIcWgwTFRkZXoyR09mX0gzTl8xU19QaFZRMVZObElidHhFTXhPUkRsMGszS2lXeUVhWUpaZ1d2aFlsUFpIamljUEpJM0ViSklWUGhGVjV0dzB3OWhicnBrU3NzU21aMG81WTZfdW5MNFBTb1RjeVBmRE92anY4ZEU5U2d0NHVfLVlHVEt2UXBBQVJzM3BlOGJ0UUxHazlmLUln0gG3AUFVX3lxTE9lU214RjJtWWdnZ3YtMDFBM1JtOFRzcEFNa3dDOTEtWWpZN1ZkMDc0ZjhHdHZrcGZhZ2t5WVNWMDBwblVjYW1fR2FFUzFBX1gwVl83RTlXZ3NUUnVUd3RCTk9lMFZxaERzVmZlVDhUSXF3NlV6MldHUExrdHhqb2h0b0xQUDEzX0xPNlAxNTh1N201ZHdxaUtlNkpEcjFhV0dSM19DUXNpMTJqOXJ1RDIyMHRZWlNROA?oc=5",
+          "tags": [
+            "Security",
+            "Middle East",
+            "US"
+          ]
+        },
+        {
+          "headline": "破紀錄聖嬰現象推升全球氣溫 太平洋兩岸遭強降雨與旱災重創",
+          "summary": "全球平均氣溫再次突破比工業化前高出 2°C 的門檻，強烈的聖嬰現象在太平洋東部引發致災性洪水與泥石流，西部則面臨嚴重的乾旱危機。",
+          "why_it_matters": "極端氣候持續加劇全球經濟損失與糧食安全風險。",
+          "source_name": "The Guardian World",
+          "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+          "tags": [
+            "Climate",
+            "Environment",
+            "Economy"
+          ]
+        },
+        {
+          "headline": "莫桑比克證實宗教社區遭襲擊 傳逾30名基督徒遭斬首",
+          "summary": "莫桑比克政府證實武裝分子對極北地區的宗教社區發動襲擊，天主教團體與救援組織指出有至少34名信徒遭綁架並斬首，國際社會對此表示強烈譴責。",
+          "why_it_matters": "極端主義暴力在東非蔓延，當地人道主義危機與治安環境進一步惡化。",
+          "source_name": "Google News World",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNT3BwdXotZy1WUWh0TFpNaWVlWmN0TU1iT1Vxc3QxWGFTMFdwSVBBWVJRUzRLQW42RXBiWDNmQ0UtS3lMaU05LTRiVnRKYTFsbVl6enFuNmtzY3k1RDJzOEJxNjdvNVRTLXdkNG45ZU5nSXNaOVNmMGF2VmNRNUo4UzBXbmtreG1rV0FDdFRQd1dIZw?oc=5",
+          "tags": [
+            "Security",
+            "Africa",
+            "Human Rights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "Tech, AI & Software Engineering",
+      "emoji": "🤖",
+      "color": "#7c3aed",
+      "language": "English",
+      "tldr": "The tech industry grapples with AI security incidents like the Google Gemini code breach and FBI investigation, alongside major developer tool releases including Ladybird for Windows and innovative voice-controlled AI setups.",
+      "model_used": "gemini-3.5-flash-lite",
+      "fetched_count": 40,
+      "stories": [
+        {
+          "headline": "FBI investigating unauthorized data exfiltration of Google Gemini AI code",
+          "summary": "The FBI is investigating a cyberattack against Google that resulted in hackers stealing source code from two recently released Gemini AI models. Google is actively working with the agency to resolve the security breach.",
+          "why_it_matters": "It highlights major security vulnerabilities facing frontier AI labs and the high stakes of protecting core model intellectual property.",
+          "source_name": "The Verge",
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "tags": [
+            "AI",
+            "Security"
+          ]
+        },
+        {
+          "headline": "Independent web browser Ladybird is now available for Windows",
+          "summary": "The independent Ladybird web browser has officially expanded support to Windows, drawing massive interest and hundreds of comments from the developer community.",
+          "why_it_matters": "It marks a major milestone for independent browser engines competing outside the dominant WebKit and Blink ecosystems.",
+          "source_name": "Hacker News",
+          "url": "https://ladybird.org/posts/windows-alpha/",
+          "tags": [
+            "Software Engineering",
+            "Release"
+          ]
+        },
+        {
+          "headline": "NSA urges migration to Post-Quantum Cryptography amid algorithm updates",
+          "summary": "The NSA has released fresh guidance detailing cryptographic breakthroughs and urging organizations to migrate away from deprecated algorithms like DSA and certain Elliptic Curve configurations toward Post-Quantum Cryptography.",
+          "why_it_matters": "Enterprise systems and developers must audit their cryptographic stacks to prepare for future quantum computing threats.",
+          "source_name": "Lobsters",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+          "tags": [
+            "Security",
+            "Infrastructure"
+          ]
+        },
+        {
+          "headline": "Voice-controlling 3D printing workflows using OpenAI's tools",
+          "summary": "Developers are combining advanced voice models with design software to verbally describe and model 3D objects directly sent to a printer, offering a glimpse into futuristic agent-driven workflows.",
+          "why_it_matters": "Demonstrates the practical evolution of multimodal AI agents acting directly within physical hardware engineering pipelines.",
+          "source_name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+          "tags": [
+            "AI",
+            "Release"
+          ]
+        },
+        {
+          "headline": "SpaceX used Anthropic AI technology during the training of Grok",
+          "summary": "Reports reveal that SpaceX utilized Anthropic AI systems to assist in training its Grok artificial intelligence models.",
+          "why_it_matters": "Sheds light on the interconnected tooling and cross-pollination happening behind the scenes among major AI market players.",
+          "source_name": "Hacker News",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+          "tags": [
+            "AI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "日本音樂精選 (Japan Music)",
+      "emoji": "🎵",
+      "color": "#ec4899",
+      "language": "Traditional Chinese (繁體中文)",
+      "tldr": "今日日本音樂焦點集中於多位頂尖歌手與樂團的重大動向，包括 Ado 宣布演唱會電影化與新曲發表、Mrs. GREEN APPLE 創下日本唱片大賞四連霸紀錄，以及多組人氣藝人的新作與影像公開。",
+      "model_used": "gemini-3.5-flash-lite",
+      "fetched_count": 55,
+      "stories": [
+        {
+          "headline": "Mrs. GREEN APPLE勇奪第68屆日本唱片大賞，達成史上首次四連覇",
+          "summary": "Mrs. GREEN APPLE以歌曲「Brand New」在《第68回輝く！日本レコード大賞》中奪得日本唱片大賞，繼2023年至2025年後達成史無前例的四連霸紀錄，大森元貴亦獲頒作曲賞。",
+          "why_it_matters": "這創下了日本唱片大賞68年歷史中的首個連續四年大賞紀錄，奠定其樂壇天團地位。",
+          "source_name": "BARKS",
+          "url": "https://barks.jp/news/1113170",
+          "tags": [
+            "Mrs. GREEN APPLE",
+            "Economy",
+            "Release"
+          ]
+        },
+        {
+          "headline": "Ado日產體育場公演《Ao》將發行BD/DVD並展開為期兩週限定劇場上映",
+          "summary": "Ado宣佈將於2月24日發行『Ado STADIUM LIVE 2026「Ao」』LIVE Blu-ray＆DVD，並同步自2月19日起展開為期兩週的限定劇場上映。",
+          "why_it_matters": "讓未能親臨大型體育場現場的歌迷能在戲院大銀幕體驗震撼演出。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5jYkNFbzZ2OTFYNkpqTEtlZGE3QV9rTTB2NHpsSERGOHJ5UVA0S3J3MFhhcDF1NUlzeUJFOGFqSDhaY0s1SlI2NkROcEo3UndqQk9lZ2VsV2RpSkUzYVJ6VmtKMk0?oc=5",
+          "tags": [
+            "Ado",
+            "Release"
+          ]
+        },
+        {
+          "headline": "Ado全新單曲「ありがとう青春」確定成為節目主題曲",
+          "summary": "Ado由HoneyWorks量身打造的新曲「ありがとう青春」獲選為ABEMA戀愛實境節目《今日、好きになりました。卒業編2027 in シドニー》主題曲。",
+          "why_it_matters": "強強聯手打造充滿青春共鳴的全新話題單曲。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9uc2RURkJyMFdJVG1YdWhXM19adnFXb29SUFZ5T2J2bHZrTDAtX09qcWl2SUFlbjVUMmhTTzlqaTQ0YUU?oc=5",
+          "tags": [
+            "Ado",
+            "Release"
+          ]
+        },
+        {
+          "headline": "ヨルシカ將人氣ライブ映像作品《ヨルシカLIVE「盗作」》全編公開",
+          "summary": "ヨルシカ（Yorushika）官方將其完整演唱會映像作品《ヨルシカLIVE「盗作」》於網路全編公開供樂迷欣賞。",
+          "why_it_matters": "讓歌迷能免費重溫其精湛且充滿文學氛圍的經典概念演唱會。",
+          "source_name": "最愛藝人追蹤 A",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE44UkJDS2o0NHNQeXFDeTJHMFVITzM4S2E1NW9WeXJrOTJSbEdLb0ZCSnJ5a3o2TUE0QWpFYkIzQVkwQTR4end5MXFZdlM0V3FUSHVUMmdfSUxBU0JxMnpKN1VRUXBLVXM1LUF5LV9uRGM1VE1pZXVGTkQzOG9PYkk?oc=5",
+          "tags": [
+            "ヨルシカ",
+            "Release"
+          ]
+        },
+        {
+          "headline": "CLAN QUEEN新曲「WARNING!!」與動畫《PSYREN -サイレン-》合作MV公開",
+          "summary": "CLAN QUEEN釋出「WARNING!!」與TV動畫《PSYREN -サイレン-》的官方合作MV，同時宣布將舉辦橫濱arena單獨公演與首場廳堂巡迴演出。",
+          "why_it_matters": "結合動漫熱潮與大型巡演預告，展現樂團強勁的上升氣勢。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5TLXh0UFNKNFZBdUNKLWhuNnJheXI4NENJYkxtVlVLOGpXV0tKVFJPaHRLMldhMmlMM29HbHU0RGt1bGVIODhmTHZEZ3FFemtneDZJSTJJa2Y4VjRERGFkMG5oME4yNDNxblJpbV90MWVENTM2eFBQSXZPbEhJckE?oc=5",
+          "tags": [
+            "CLAN QUEEN",
+            "Release"
+          ]
+        },
+        {
+          "headline": "OddRe:首張專輯全曲試聽公開，新曲將於廣播節目首播",
+          "summary": "OddRe:公開其首張同名專輯《OddRe:》的全曲トレーラー，其中收錄曲「O.D.D.」預計於2027年1月3日在FM802節目中首次播送。",
+          "why_it_matters": "為即將發行的首張完整專輯展開強力宣傳。",
+          "source_name": "最愛藝人追蹤 B",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOb3RmY3lIMjRiRXRvdjlJU0NiVjkzRUFUc1Y1WEdKTjFsREpINzJHU0lVbVB5VnVkS0RsZXA4bjlDV1duU3prcVBSZUxaNVlqZkxWZkJtUi1XWUh5VzNNTGJBeFBzMm14a2dudHQ2cE9HTGNCTDVkZzloaXBQb3MySWpHWlJSQWV1YnZrbg?oc=5",
+          "tags": [
+            "OddRe:",
+            "Release"
+          ]
+        },
+        {
+          "headline": "中島美嘉宣佈暫停演唱工作，主辦方確認明年香港演唱會暫不受影響",
+          "summary": "日本實力派女歌手中島美嘉宣佈暫停部分演唱工作，不過相關單位與主辦方確認她明年的香港演唱會目前暫時不受影響。",
+          "why_it_matters": "讓期待香港場演出的海外歌迷派定心丸。",
+          "source_name": "日本藝人香港/亞巡消息",
+          "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQX01BMXJvSWRyQTV0X3oxeTJxRHhieTBQQUZrUzhoajU3bGVtZWtKVkVUODBTMWo3VE1aUUMzbGRLVVVma1FpaDBwUDZWbndZNDAwam00LTJ0b255UzNKaFFiQUdnd05xelZhckVJUm52VVhGMWsxeUtpRU5wcUVOb2JOUnpGX0RaQ05lVXpXZ0RWbFM1enFxeHJNdGNZMVFSeXRBaklhZU9ZcGEzeHNTZUswa3E0Y0Y4cmh0M2N4Q1BWS2N5VlIzWHBGZXBMVzFfMTQ0TjJMVU5xanZWZVdZNndBNmk2SFprUTlOSG1NZmFaeVEwMWQxWWdEWEl5TlgwMXE5MWdlLXQtdW4tMFNySXJsSDJIOFZGdkg5OTVBclVUS2U0ZjdKR291SWw2T1B6UnN0cTBjMVk?oc=5",
+          "tags": [
+            "Economy",
+            "Release"
+          ]
+        }
+      ]
+    }
+  ]
+}
